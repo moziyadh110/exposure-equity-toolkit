@@ -13,7 +13,7 @@ NON_CONTIGUOUS_STATES = {"02", "15", "60", "66", "69", "72", "78"}
 
 def load_config(path: Path = ROOT / "config.yaml") -> dict:
     """Read the project spec."""
-    with open(path) as f:
+    with open(path, encoding="utf-8") as f:
         return yaml.safe_load(f)
 
 
