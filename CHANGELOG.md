@@ -15,6 +15,8 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 - Transform stage (`run.py transform`): 2023 county spine with population-weighted centroids, 2020 tract
   population points (Connecticut tracts reassigned to planning regions by location), SVI 2022, AirData PM2.5
   site-days, and daily population-weighted HMS plume coverage per county (2,854,062 county-days).
+- Validate stage (`run.py validate`): 53 schema, range and coverage checks (`reports/coverage_report.csv`) and an
+  HMS drawing-by-year diagnostic (`reports/hms_drawing_by_year.csv`).
 
 ### Changed
 - PLACES uses the 2024 release (2022 BRFSS): the 2025 release has no asthma/COPD estimates for KY and PA.

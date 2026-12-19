@@ -16,8 +16,14 @@ spine:
 season_months: [5, 6, 7, 8, 9]   # May–September smoke season
 crs_equal_area: EPSG:5070        # CONUS Albers, for areas and distances
 
+smoke:   # PLAN.md section 8.2
+  min_pop_share: 0.5    # smoke day: at least 50% of residents under a plume
+  min_area_share: 0.25  # area-rule sensitivity: at least 25% of land under a medium+ plume
+
 pm25:
   pollutant_standard: PM25 24-hour 2012   # AirData rows holding the regulatory daily mean
+  valid_range: [-10, 1000]   # µg/m³; small negatives are instrument noise near zero and are kept
+  min_monitors_per_day: 20   # days with fewer reporting monitors are skipped in the daily model
 
 # Raw data sources (M2). {year}, {month}, {day} are filled in by src/ingest/download.py.
 sources:
