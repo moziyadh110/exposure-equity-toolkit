@@ -14,13 +14,16 @@ Design: [PLAN.md](PLAN.md). Instance 1 = "Who breathed the 2023 smoke?" (PLAN.md
 ## Environment (Windows, no `make`)
 - `py -3.13 -m venv .venv`, then `.venv/Scripts/python -m pip install -r requirements.txt`
 - Checks: `.venv/Scripts/ruff check .` and `.venv/Scripts/python -m pytest -q`
-- Pipeline: `.venv/Scripts/python run.py <stage>` (`ingest`, `transform`, `validate`); outputs in `data/interim/*.parquet`
+- Pipeline: `.venv/Scripts/python run.py <stage>` (`ingest`, `transform`, `validate`, `daily`); outputs in `data/interim/*.parquet`
 - PLACES: 2024 release (`fu4u-a9bh`, 2022 BRFSS) for the main analysis; 2025 release only for `src/analysis/places_sensitivity.py` (no KY/PA asthma/COPD)
 
 ## Data notes
 - HMS drew far fewer, much larger light polygons from 2021: never compare plume-only day counts across years on their
   own; use the PM2.5-confirmed unhealthy smoke day (reports/hms_drawing_by_year.csv).
 - Connecticut: every county table uses planning regions 09110-09190; tracts and AirData sites are reassigned by location.
+
+- Daily PM2.5: XGBoost ties IDW on RMSE under spatial CV but catches more unhealthy days; say so, don't oversell.
+  Conformal widths vary by year x predicted-PM2.5 bin (one width per year missed most unhealthy days).
 
 ## Stage checklist
 Each stage: run it, report row counts and key numbers, fix problems, commit, stop for review.
@@ -29,7 +32,7 @@ Each stage: run it, report row counts and key numbers, fix problems, commit, sto
 2. [x] Ingest: HMS smoke (2018–2023), AirData daily 88101, tract centroids, PLACES, SVI, county boundaries. Report missing HMS days per year. Stop on any failed URL.
 3. [x] Transform: places, svi, population, smoke_days (all years), pm25 (all years)
 4. [x] Validate: checks + coverage report; decide Connecticut (planning regions vs old counties)
-5. [ ] Daily exposure: held-out-monitor experiment, conformal widths, share of county-days gap-filled per year
+5. [x] Daily exposure: held-out-monitor experiment, conformal widths, share of county-days gap-filled per year
 6. [ ] Features + annual model
 7. [ ] Analysis: plume validation, burden, equity, triple-burden, newly exposed. Sanity: MD and NY have unhealthy smoke days in June 2023
 8. [ ] Agent: eval pass rates + 3 example alerts (needs ANTHROPIC_API_KEY in the environment)
