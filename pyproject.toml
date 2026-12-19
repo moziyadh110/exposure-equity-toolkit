@@ -1,0 +1,17 @@
+[project]
+name = "exposure-equity-toolkit"
+version = "0.0.0"
+description = "County-level public health exposure and equity toolkit. Instance 1: who breathed the 2023 wildfire smoke?"
+requires-python = ">=3.13"
+license = "MIT"
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

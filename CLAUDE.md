@@ -1,0 +1,31 @@
+# CLAUDE.md
+
+Design: [PLAN.md](PLAN.md). Instance 1 = "Who breathed the 2023 smoke?" (PLAN.md section 8).
+
+## Rules
+- Descriptive exposure-burden study. Never regress asthma/COPD prevalence on smoke; never word results as causal.
+- Thresholds, years and paths go in `config.yaml`, not code.
+- If the real data doesn't fit the plan, explain the problem and propose a fix before changing the design.
+- Short, readable functions; log row counts. Professors read this repo.
+- Never commit `data/`, `*.parquet`, `reports/*.csv`, `.env` or keys. Small PNGs in `reports/figures/` from real data are committed.
+- Conventional Commits, small and logical, no Co-Authored-By lines. Run `ruff check .` and `pytest` before every commit.
+- One branch + PR per stage; merge after review; update CHANGELOG.md on merge.
+
+## Environment (Windows, no `make`)
+- `py -3.13 -m venv .venv`, then `.venv/Scripts/python -m pip install -r requirements.txt`
+- Checks: `.venv/Scripts/ruff check .` and `.venv/Scripts/python -m pytest -q`
+
+## Stage checklist
+Each stage: run it, report row counts and key numbers, fix problems, commit, stop for review.
+
+1. [x] Environment
+2. [ ] Ingest: HMS smoke (2018–2023), AirData daily 88101, tract centroids, PLACES, SVI, county boundaries. Report missing HMS days per year. Stop on any failed URL.
+3. [ ] Transform: places, svi, population, smoke_days (all years), pm25 (all years)
+4. [ ] Validate: checks + coverage report; decide Connecticut (planning regions vs old counties)
+5. [ ] Daily exposure: held-out-monitor experiment, conformal widths, share of county-days gap-filled per year
+6. [ ] Features + annual model
+7. [ ] Analysis: plume validation, burden, equity, triple-burden, newly exposed. Sanity: MD and NY have unhealthy smoke days in June 2023
+8. [ ] Agent: eval pass rates + 3 example alerts (needs ANTHROPIC_API_KEY in the environment)
+9. [ ] App
+10. [ ] README results, limitations, reproduce, structure, modules table
+11. [ ] Release v0.1.0

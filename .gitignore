@@ -1,0 +1,17 @@
+# Data and outputs: rebuilt by the pipeline, never committed
+data/
+*.parquet
+reports/*.csv
+
+# Environment and secrets
+.venv/
+.env
+
+# Python and tool caches
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# OS
+.DS_Store
+Thumbs.db
