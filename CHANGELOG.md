@@ -12,6 +12,9 @@ All notable changes to this project are documented here. Format: [Keep a Changel
   2020 tract centroids, 2023 county boundaries, SVI 2022, PLACES 2024 and 2025 county releases.
 - `drop_excluded_states` helper for the contiguous-US scope; PLACES adapter.
 - PLACES release sensitivity check (`src/analysis/places_sensitivity.py`).
+- Transform stage (`run.py transform`): 2023 county spine with population-weighted centroids, 2020 tract
+  population points (Connecticut tracts reassigned to planning regions by location), SVI 2022, AirData PM2.5
+  site-days, and daily population-weighted HMS plume coverage per county (2,854,062 county-days).
 
 ### Changed
 - PLACES uses the 2024 release (2022 BRFSS): the 2025 release has no asthma/COPD estimates for KY and PA.

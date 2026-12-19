@@ -8,9 +8,11 @@ import sys
 
 from src.common import load_config
 from src.ingest import download
+from src.transform import build as transform
 
 STAGES = {
     "ingest": download.main,
+    "transform": transform.main,
 }
 
 if __name__ == "__main__":
