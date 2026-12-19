@@ -32,6 +32,7 @@ daily_model:   # M5, PLAN.md section 8.2 step 2
   block_km: 200          # spatial CV blocks
   n_folds: 5
   conformal_alpha: 0.10  # 90% intervals
+  conformal_bins: [12, 20, 35.5, 55]  # predicted-PM2.5 bin edges (µg/m³); one width per year x bin
   seed: 2023
   xgb: {n_estimators: 500, max_depth: 8, learning_rate: 0.05, subsample: 0.8, colsample_bytree: 0.8}
 
