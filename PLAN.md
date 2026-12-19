@@ -219,7 +219,7 @@ SCHEMA = pa.DataFrameSchema({                 # used by M3
 | NOAA HMS smoke polygons, 2023 + 2018–2022 | Daily plume coverage per county | `https://satepsanone.nesdis.noaa.gov/pub/FIRE/web/HMS/Smoke_Polygons/Shapefile/YYYY/MM/hms_smokeYYYYMMDD.zip` |
 | Census 2020 tract centers of population | Population-weighted plume coverage; where each county's PM2.5 is predicted | `https://www2.census.gov/geo/docs/reference/cenpop2020/tract/CenPop2020_Mean_TR.txt` |
 | EPA AirData daily PM2.5 (88101), 2023 + 2018–2022 | Monitor site-days for the daily model and plume validation | AirData pre-generated files, `daily_88101_YYYY.zip` |
-| CDC PLACES county | Asthma, COPD: crude (counts) and age-adjusted (comparisons) | data.cdc.gov `swc5-untb` |
+| CDC PLACES county, 2024 release (2022 BRFSS) | Asthma, COPD: crude (counts) and age-adjusted (comparisons) | data.cdc.gov `fu4u-a9bh`. The 2025 release (`swc5-untb`) lacks 2023-based estimates for KY and PA; used only as a sensitivity check |
 | CDC/ATSDR SVI 2022 county | Vulnerability ranks; adults = total − under 18; % aged 65+ | ATSDR SVI download page |
 | Census `cb_2023_us_county_500k` | Spine (same boundaries for all years) | Census cartographic boundary files |
 
@@ -284,6 +284,7 @@ Downloads: 6 years × ~365 small HMS files plus 6 AirData files. Start `make ing
 - **Limitations:**
   - **Descriptive, not causal; ecological.**
   - **PLACES uncertainty** isn't carried into the counts.
+  - **PLACES prevalence is from 2022 BRFSS,** one year before the smoke season (see the release sensitivity check).
   - **The gap-filled daily PM2.5** is least certain in rural areas and on days with few monitors (days with fewer than 20 reporting monitors are skipped). Intervals are shown, and `smoke_pm_days_possible` gives an upper bound.
   - **2020 tract populations** are used for all years.
   - **Plume density is analyst-drawn,** and any density counts toward an unhealthy smoke day only when PM2.5 confirms it.
