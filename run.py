@@ -8,6 +8,7 @@ import sys
 
 from src.common import load_config
 from src.ingest import download
+from src.models import daily_exposure
 from src.transform import build as transform
 from src.validate import checks, hms_drawing
 
@@ -15,6 +16,7 @@ STAGES = {
     "ingest": download.main,
     "transform": transform.main,
     "validate": lambda cfg: (checks.main(cfg), hms_drawing.main(cfg)),
+    "daily": daily_exposure.main,
 }
 
 if __name__ == "__main__":
