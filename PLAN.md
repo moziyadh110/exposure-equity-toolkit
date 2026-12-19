@@ -40,7 +40,7 @@ The first project ("Who breathed the 2023 smoke?") takes about 1.5 days. Each la
                 │
  M2 ADAPTERS    one per dataset: download → clean → standard table (GEOID, period, values, metadata)
                 │
- M3 VALIDATE    pandera schemas + coverage report at every hand-off
+ M3 VALIDATE    schema, range and coverage checks at every hand-off
                 │
  M1 SPINE ──►  M4 FEATURE STORE   DuckDB join on (place, period) → wide analysis table + data dictionary
                 │
