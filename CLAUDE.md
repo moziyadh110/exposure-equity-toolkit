@@ -14,7 +14,7 @@ Design: [PLAN.md](PLAN.md). Instance 1 = "Who breathed the 2023 smoke?" (PLAN.md
 ## Environment (Windows, no `make`)
 - `py -3.13 -m venv .venv`, then `.venv/Scripts/python -m pip install -r requirements.txt`
 - Checks: `.venv/Scripts/ruff check .` and `.venv/Scripts/python -m pytest -q`
-- Pipeline: `.venv/Scripts/python run.py <stage>` (e.g. `ingest`)
+- Pipeline: `.venv/Scripts/python run.py <stage>` (`ingest`, `transform`); outputs in `data/interim/*.parquet`
 - PLACES: 2024 release (`fu4u-a9bh`, 2022 BRFSS) for the main analysis; 2025 release only for `src/analysis/places_sensitivity.py` (no KY/PA asthma/COPD)
 
 ## Stage checklist
@@ -22,7 +22,7 @@ Each stage: run it, report row counts and key numbers, fix problems, commit, sto
 
 1. [x] Environment
 2. [x] Ingest: HMS smoke (2018–2023), AirData daily 88101, tract centroids, PLACES, SVI, county boundaries. Report missing HMS days per year. Stop on any failed URL.
-3. [ ] Transform: places, svi, population, smoke_days (all years), pm25 (all years)
+3. [x] Transform: places, svi, population, smoke_days (all years), pm25 (all years)
 4. [ ] Validate: checks + coverage report; decide Connecticut (planning regions vs old counties)
 5. [ ] Daily exposure: held-out-monitor experiment, conformal widths, share of county-days gap-filled per year
 6. [ ] Features + annual model
