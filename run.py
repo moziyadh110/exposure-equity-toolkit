@@ -7,8 +7,9 @@ import logging
 import sys
 
 from src.common import load_config
+from src.features import build_table
 from src.ingest import download
-from src.models import daily_exposure
+from src.models import daily_exposure, exposure_model
 from src.transform import build as transform
 from src.validate import checks, hms_drawing
 
@@ -17,6 +18,7 @@ STAGES = {
     "transform": transform.main,
     "validate": lambda cfg: (checks.main(cfg), hms_drawing.main(cfg)),
     "daily": daily_exposure.main,
+    "features": lambda cfg: (exposure_model.main(cfg), build_table.main(cfg)),
 }
 
 if __name__ == "__main__":
