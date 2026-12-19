@@ -24,6 +24,17 @@ pm25:
   pollutant_standard: PM25 24-hour 2012   # AirData rows holding the regulatory daily mean
   valid_range: [-10, 1000]   # µg/m³; small negatives are instrument noise near zero and are kept
   min_monitors_per_day: 20   # days with fewer reporting monitors are skipped in the daily model
+  unhealthy: 35.5            # µg/m³, daily AQI 101 "Unhealthy for Sensitive Groups"
+
+daily_model:   # M5, PLAN.md section 8.2 step 2
+  idw_neighbors: 10
+  idw_power: 2
+  block_km: 200          # spatial CV blocks
+  n_folds: 5
+  conformal_alpha: 0.10  # 90% intervals
+  conformal_bins: [12, 20, 35.5, 55]  # predicted-PM2.5 bin edges (µg/m³); one width per year x bin
+  seed: 2023
+  xgb: {n_estimators: 500, max_depth: 8, learning_rate: 0.05, subsample: 0.8, colsample_bytree: 0.8}
 
 # Raw data sources (M2). {year}, {month}, {day} are filled in by src/ingest/download.py.
 sources:

@@ -17,8 +17,13 @@ All notable changes to this project are documented here. Format: [Keep a Changel
   site-days, and daily population-weighted HMS plume coverage per county (2,854,062 county-days).
 - Validate stage (`run.py validate`): 53 schema, range and coverage checks (`reports/coverage_report.csv`) and an
   HMS drawing-by-year diagnostic (`reports/hms_drawing_by_year.csv`).
+- Daily exposure stage (`run.py daily`): PM2.5 for all 2,854,062 county-days (observed or XGBoost gap-filled,
+  83-85% gap-filled), held-out-monitor experiment (nearest/IDW/XGBoost x random/spatial CV), and 90% conformal
+  intervals with widths by year and predicted-PM2.5 bin.
 
 ### Changed
+- Conformal intervals use a separate width per year and predicted-PM2.5 bin instead of one width per year, which
+  covered only 4-21% of unhealthy days.
 - PLACES uses the 2024 release (2022 BRFSS): the 2025 release has no asthma/COPD estimates for KY and PA.
 
 ### Fixed

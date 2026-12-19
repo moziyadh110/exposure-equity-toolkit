@@ -233,7 +233,7 @@ Downloads: 6 years × ~365 small HMS files plus 6 AirData files. Start `make ing
    - Features: same-day IDW and nearest-monitor values (from *other* sites), plume coverage that day, location, day of year, population density.
    - Predicted at each county's **population-weighted** centroid.
    - **Held-out-monitor experiment:** nearest vs IDW vs XGBoost, random vs spatial CV. Reports RMSE plus how many days ≥ 35.5 µg/m³ each method catches.
-   - 90% split-conformal intervals from spatial out-of-fold residuals, per year. `smoke_pm_days_possible` counts days where the upper bound crosses the threshold.
+   - 90% split-conformal intervals from spatial out-of-fold residuals, with a separate width for each year and predicted-PM2.5 bin (< 12, 12–20, 20–35.5, 35.5–55, ≥ 55 µg/m³). One width per year covered only 4–21% of unhealthy days, because smoke-day errors are far larger than clean-day errors. `smoke_pm_days_possible` counts days where the upper bound crosses the threshold.
 3. **Unhealthy smoke days** = plume over most residents (any density) **and** PM2.5 ≥ 35.5 µg/m³. Computed for 2023 and every baseline year.
 4. **Plume validation (`analysis/plume_validation.py`).** At monitored counties, PM2.5 distribution by plume level (none, light, medium, heavy), plus agreement between "plume overhead" and "PM2.5 ≥ 35.5": sensitivity, precision, specificity, by year and region. This shows how often plumes are aloft, and why step 2 matters.
 5. **Annual PM2.5 model (`models/exposure_model.py`)** stays as a simpler check and a sensitivity exposure.
