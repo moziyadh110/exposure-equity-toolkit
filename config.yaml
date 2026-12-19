@@ -1,0 +1,15 @@
+# Instance 1 project spec (PLAN.md section 4). Thresholds and paths live here, not in code.
+project: smoke_2023
+
+paths:
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed
+  reports: reports
+  figures: reports/figures
+
+spine:
+  geography: county
+  scope: contiguous_us     # 48 states + DC
+  year: 2023
+  baseline: [2018, 2022]   # inclusive
