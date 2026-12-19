@@ -20,6 +20,9 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 - Daily exposure stage (`run.py daily`): PM2.5 for all 2,854,062 county-days (observed or XGBoost gap-filled,
   83-85% gap-filled), held-out-monitor experiment (nearest/IDW/XGBoost x random/spatial CV), and 90% conformal
   intervals with widths by year and predicted-PM2.5 bin.
+- Features stage (`run.py features`): season-mean PM2.5 check model (IDW of site season means), county-year panel
+  with every exposure definition (18,654 rows), one-row-per-county analysis table (3,109 x 40) and a generated
+  data dictionary (`docs/data_dictionary.md`).
 
 ### Changed
 - Conformal intervals use a separate width per year and predicted-PM2.5 bin instead of one width per year, which

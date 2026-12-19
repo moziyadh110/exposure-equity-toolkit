@@ -14,7 +14,7 @@ Design: [PLAN.md](PLAN.md). Instance 1 = "Who breathed the 2023 smoke?" (PLAN.md
 ## Environment (Windows, no `make`)
 - `py -3.13 -m venv .venv`, then `.venv/Scripts/python -m pip install -r requirements.txt`
 - Checks: `.venv/Scripts/ruff check .` and `.venv/Scripts/python -m pytest -q`
-- Pipeline: `.venv/Scripts/python run.py <stage>` (`ingest`, `transform`, `validate`, `daily`); outputs in `data/interim/*.parquet`
+- Pipeline: `.venv/Scripts/python run.py <stage>` (`ingest`, `transform`, `validate`, `daily`, `features`); outputs in `data/interim/` and `data/processed/` (analysis table: `analysis.parquet`, columns in docs/data_dictionary.md)
 - PLACES: 2024 release (`fu4u-a9bh`, 2022 BRFSS) for the main analysis; 2025 release only for `src/analysis/places_sensitivity.py` (no KY/PA asthma/COPD)
 
 ## Data notes
@@ -33,7 +33,7 @@ Each stage: run it, report row counts and key numbers, fix problems, commit, sto
 3. [x] Transform: places, svi, population, smoke_days (all years), pm25 (all years)
 4. [x] Validate: checks + coverage report; decide Connecticut (planning regions vs old counties)
 5. [x] Daily exposure: held-out-monitor experiment, conformal widths, share of county-days gap-filled per year
-6. [ ] Features + annual model
+6. [x] Features + annual model
 7. [ ] Analysis: plume validation, burden, equity, triple-burden, newly exposed. Sanity: MD and NY have unhealthy smoke days in June 2023
 8. [ ] Agent: eval pass rates + 3 example alerts (needs ANTHROPIC_API_KEY in the environment)
 9. [ ] App
