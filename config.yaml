@@ -13,3 +13,23 @@ spine:
   scope: contiguous_us     # 48 states + DC
   year: 2023
   baseline: [2018, 2022]   # inclusive
+season_months: [5, 6, 7, 8, 9]   # May–September smoke season
+
+# Raw data sources (M2). {year}, {month}, {day} are filled in by src/ingest/download.py.
+sources:
+  hms_smoke: https://satepsanone.nesdis.noaa.gov/pub/FIRE/web/HMS/Smoke_Polygons/Shapefile/{year}/{month:02d}/hms_smoke{year}{month:02d}{day:02d}.zip
+  airdata_pm25: https://aqs.epa.gov/aqsweb/airdata/daily_88101_{year}.zip
+  tract_centroids: https://www2.census.gov/geo/docs/reference/cenpop2020/tract/CenPop2020_Mean_TR.txt
+  counties: https://www2.census.gov/geo/tiger/GENZ2023/shp/cb_2023_us_county_500k.zip
+  svi: https://svi.cdc.gov/Documents/Data/2022/csv/states_counties/SVI_2022_US_county.csv
+  # PLACES 2024 release (2022 BRFSS): the 2025 release lacks 2023-based asthma/COPD for KY and PA.
+  # CDC reused dataset IDs: swc5-untb is now the 2025 release.
+  places:
+    url: https://data.cdc.gov/resource/fu4u-a9bh.csv
+    release: 2024
+    brfss_year: 2022
+  places_2025:   # sensitivity check only
+    url: https://data.cdc.gov/resource/swc5-untb.csv
+    release: 2025
+    brfss_year: 2023
+  places_measures: [CASTHMA, COPD]

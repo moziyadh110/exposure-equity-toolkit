@@ -8,3 +8,13 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 - Repo setup: .gitignore, MIT license, README with data sources note, ruff/pytest config, CI workflow.
 - Environment: pinned core requirements, `config.yaml` project spec, `src/common.py` (config, paths, FIPS helper) with tests.
 - CLAUDE.md with project rules and stage checklist.
+- Ingest stage (`run.py ingest`): HMS smoke polygons May–September 2018–2023 (918/918 days), AirData daily PM2.5,
+  2020 tract centroids, 2023 county boundaries, SVI 2022, PLACES 2024 and 2025 county releases.
+- `drop_excluded_states` helper for the contiguous-US scope; PLACES adapter.
+- PLACES release sensitivity check (`src/analysis/places_sensitivity.py`).
+
+### Changed
+- PLACES uses the 2024 release (2022 BRFSS): the 2025 release has no asthma/COPD estimates for KY and PA.
+
+### Fixed
+- `config.yaml` is read as UTF-8 on Windows.

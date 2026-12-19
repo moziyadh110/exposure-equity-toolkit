@@ -1,0 +1,20 @@
+"""Pipeline entry point (stands in for make on Windows).
+
+Usage: .venv/Scripts/python run.py <stage>
+"""
+
+import logging
+import sys
+
+from src.common import load_config
+from src.ingest import download
+
+STAGES = {
+    "ingest": download.main,
+}
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2 or sys.argv[1] not in STAGES:
+        sys.exit(f"usage: python run.py {{{'|'.join(STAGES)}}}")
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
+    STAGES[sys.argv[1]](load_config())
