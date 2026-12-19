@@ -36,3 +36,10 @@ def baseline_years(cfg: dict) -> list[int]:
     """Baseline years as a list, e.g. [2018, ..., 2022]."""
     start, end = cfg["spine"]["baseline"]
     return list(range(start, end + 1))
+
+
+def drop_excluded_states(df: pd.DataFrame, geoid: str = "GEOID") -> pd.DataFrame:
+    """Keep the contiguous US (48 states + DC): drop AK, HI, territories and any non-county rows such as a US total."""
+    state = df[geoid].str[:2]
+    keep = df[geoid].str.fullmatch(r"\d{5}") & ~state.isin(NON_CONTIGUOUS_STATES)
+    return df[keep]
