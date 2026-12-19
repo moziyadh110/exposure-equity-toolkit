@@ -6,6 +6,7 @@ Usage: .venv/Scripts/python run.py <stage>
 import logging
 import sys
 
+from src.analysis import build as analysis
 from src.common import load_config
 from src.features import build_table
 from src.ingest import download
@@ -19,6 +20,7 @@ STAGES = {
     "validate": lambda cfg: (checks.main(cfg), hms_drawing.main(cfg)),
     "daily": daily_exposure.main,
     "features": lambda cfg: (exposure_model.main(cfg), build_table.main(cfg)),
+    "analysis": analysis.main,
 }
 
 if __name__ == "__main__":
