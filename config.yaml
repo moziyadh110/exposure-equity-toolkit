@@ -36,6 +36,18 @@ daily_model:   # M5, PLAN.md section 8.2 step 2
   seed: 2023
   xgb: {n_estimators: 500, max_depth: 8, learning_rate: 0.05, subsample: 0.8, colsample_bytree: 0.8}
 
+season_model:   # simpler check and sensitivity exposure: season-mean PM2.5 by IDW of site season means
+  min_site_coverage: 0.75   # a site needs >= 75% of season days to give a season mean
+
+# Feature store (M4)
+populations:   # people at risk = adults x crude prevalence (PLACES 2024 x SVI 2022 adults)
+  asthma_adults: {count: adults, prevalence: asthma_crude}
+  copd_adults: {count: adults, prevalence: copd_crude}
+exposures:
+  primary: smoke_pm_days   # plume over >= 50% of residents AND daily PM2.5 >= 35.5
+  sensitivity: [smoke_pm_days_possible, pm_days, smoke_days_any, smoke_days_medium_plus,
+                smoke_days_medium_plus_area, smoke_days_centroid, pm25_season_mean, pm25_season_idw]
+
 # Raw data sources (M2). {year}, {month}, {day} are filled in by src/ingest/download.py.
 sources:
   hms_smoke: https://satepsanone.nesdis.noaa.gov/pub/FIRE/web/HMS/Smoke_Polygons/Shapefile/{year}/{month:02d}/hms_smoke{year}{month:02d}{day:02d}.zip
