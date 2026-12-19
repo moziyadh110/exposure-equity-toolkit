@@ -72,6 +72,20 @@ def ingest_hms(cfg: dict) -> pd.DataFrame:
     return pd.DataFrame(missing, columns=["date", "year"])
 
 
+def ingest_places(cfg: dict, key: str) -> Path:
+    """PLACES county estimates for the configured measures, via the data.cdc.gov query API."""
+    src = cfg["sources"][key]
+    measures = ",".join(f"'{m}'" for m in cfg["sources"]["places_measures"])
+    dest = path(cfg, "raw", "places", f"places_{src['release']}.csv")
+    params = {"$where": f"measureid in({measures})", "$limit": 50000, "$order": ":id"}
+    fetch(src["url"], dest, params=params)
+    rows = len(pd.read_csv(dest))
+    if rows >= params["$limit"]:
+        raise RuntimeError(f"{dest.name} hit the {params['$limit']}-row page limit: add paging")
+    log.info("PLACES %s release: %d rows", src["release"], rows)
+    return dest
+
+
 def main(cfg: dict) -> None:
     s = cfg["sources"]
     single = {
@@ -86,6 +100,9 @@ def main(cfg: dict) -> None:
         if not fetch(url, dest):
             raise RuntimeError(f"404 for {name}: {url}")
         log.info("%s: %s (%.1f MB)", name, dest.name, dest.stat().st_size / 1e6)
+
+    ingest_places(cfg, "places")
+    ingest_places(cfg, "places_2025")
 
     missing = ingest_hms(cfg)
     missing.to_csv(path(cfg, "raw", "hms_smoke", "missing_days.csv"), index=False)

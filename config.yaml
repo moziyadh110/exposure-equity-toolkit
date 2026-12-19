@@ -22,3 +22,14 @@ sources:
   tract_centroids: https://www2.census.gov/geo/docs/reference/cenpop2020/tract/CenPop2020_Mean_TR.txt
   counties: https://www2.census.gov/geo/tiger/GENZ2023/shp/cb_2023_us_county_500k.zip
   svi: https://svi.cdc.gov/Documents/Data/2022/csv/states_counties/SVI_2022_US_county.csv
+  # PLACES 2024 release (2022 BRFSS): the 2025 release lacks 2023-based asthma/COPD for KY and PA.
+  # CDC reused dataset IDs: swc5-untb is now the 2025 release.
+  places:
+    url: https://data.cdc.gov/resource/fu4u-a9bh.csv
+    release: 2024
+    brfss_year: 2022
+  places_2025:   # sensitivity check only
+    url: https://data.cdc.gov/resource/swc5-untb.csv
+    release: 2025
+    brfss_year: 2023
+  places_measures: [CASTHMA, COPD]
