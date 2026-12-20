@@ -17,6 +17,8 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 - County search suggests at most 8 counties as you type, instead of opening a list of all 3,109 counties.
 
 ### Changed
+- README and site section 03 report the within-region concentration index for all four Census regions,
+  each with its 95% CI (the West was missing).
 - One-page PDF adds the between/within-region split of the equity index and lists every alert check
   (PM2.5 units, plain zeros, the county's flags).
 - Alert evaluation adds three checks: a unit on every PM2.5 value, no "0.0", and a mention of the county's
