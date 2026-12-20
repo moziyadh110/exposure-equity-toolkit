@@ -4,6 +4,11 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+### Added
+- PM2.5 cross-check (`src/analysis/pm25_crosscheck.py`, run in the analysis stage): daily county PM2.5 compared with
+  EPA's Downscaler from CDC Tracking for 2018–2022 season days (`reports/pm25_crosscheck.csv`). On county-days without
+  a monitor, r = 0.88 and RMSE 3.0 µg/m³; 83% of the Downscaler's unhealthy days are also unhealthy in ours.
+
 ## [0.1.0] - 2026-12-20
 
 ### Added

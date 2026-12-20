@@ -52,6 +52,12 @@ An **unhealthy smoke day** is a day when a NOAA satellite smoke plume covers at 
   which is why the honest test holds out whole regions.
 - **Intervals.** 90% conformal intervals have widths by year and predicted-PM2.5 level. They cover 90% of all days
   and 71% of unhealthy days, the days with the largest errors.
+- **Outside check.** For 2018–2022 our daily county PM2.5 was compared with EPA's Downscaler, published by CDC
+  (monitors blended with an air-quality model, so a different method, not fully independent data). On the 1.98M
+  county-days without a monitor the two agree closely (r = 0.88, mean difference −0.08 µg/m³, RMSE 3.0). Our values
+  include 83% of the Downscaler's unhealthy days, and flag about 45% more unhealthy days in total; the Downscaler is
+  smoother, and on days with a monitor it also flags fewer unhealthy days than the monitors themselves. 2023 is not
+  in the CDC data yet (`reports/pm25_crosscheck.csv`).
 - **Prevalence release.** Using the 2025 PLACES release instead of 2024 gives a concentration index of −0.21 and a
   ratio of 3.3, so the findings do not depend on the release (`reports/places_sensitivity.csv`).
 
@@ -74,7 +80,8 @@ not been run yet; pass rates will be added here.*
 - **Prevalence timing.** Asthma and COPD prevalence come from 2022 BRFSS (PLACES 2024 release), one year before the
   2023 smoke season. Chronic prevalence changes little year to year, and it is used only to count people at risk.
 - **Modeled PM2.5.** Most county-days are estimated, and the model misses about a third of unhealthy days at held-out
-  monitors. The conformal intervals and the `smoke_pm_days_possible` column show this uncertainty.
+  monitors. The conformal intervals and the `smoke_pm_days_possible` column show this uncertainty. The outside
+  check against EPA's Downscaler covers 2018–2022 only.
 - **HMS drawing changed in 2021.** NOAA analysts drew fewer, much larger light-smoke polygons from 2021, so counts of
   plume days alone are not comparable across years (`reports/hms_drawing_by_year.csv`). The PM2.5 requirement
   avoids this problem.
@@ -154,6 +161,7 @@ and are not stored in this repo.
 |---|---|
 | Hazard Mapping System (HMS) smoke polygons | NOAA NESDIS |
 | AirData daily PM2.5 (parameter 88101) | US EPA |
+| Daily county PM2.5 from the EPA Downscaler, 2018–2022 (cross-check only) | CDC Environmental Public Health Tracking / US EPA |
 | PLACES county estimates, 2024 release | CDC |
 | Social Vulnerability Index 2022 | CDC/ATSDR |
 | 2020 tract centers of population; cartographic boundary files | US Census Bureau |
