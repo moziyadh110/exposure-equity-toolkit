@@ -53,3 +53,22 @@ def cluster_bootstrap(df: pd.DataFrame, cluster: str, stat, n: int, seed: int) -
         pick = rng.choice(keys, size=len(keys), replace=True)
         out.append(stat(df.iloc[np.concatenate([groups[k] for k in pick])]))
     return out
+
+
+def decompose_by_group(h: np.ndarray, rank_by: np.ndarray, w: np.ndarray, group: np.ndarray) -> dict:
+    """Split the national concentration index exactly into between-group and within-group parts.
+
+    With national fractional ranks r and group means hbar_g, write h - mu = (hbar_g - mu) + (h - hbar_g):
+      between = CI of hbar_g along r: groups with more exposure have more (or fewer) vulnerable people;
+      within  = the rest, summed over groups: exposure differences among counties inside each group.
+    total = between + within with no residual. Each group's share of `within` is reported too.
+    """
+    h, w = np.asarray(h, float), np.asarray(w, float)
+    r = fractional_rank(np.asarray(rank_by, float), w) - 0.5
+    mu = np.sum(w * h) / np.sum(w)
+    scale = 2 / (np.sum(w) * mu)
+    hbar = pd.Series(group).map(group_means(h, group, w)).to_numpy()
+    parts = pd.Series(w * (h - hbar) * r * scale).groupby(np.asarray(group)).sum()
+    between = scale * np.sum(w * (hbar - mu) * r)
+    return {"total": between + parts.sum(), "between": between, "within": parts.sum(),
+            **{f"within_{g}": v for g, v in parts.items()}}

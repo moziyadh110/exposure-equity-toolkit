@@ -71,6 +71,15 @@ def curves(df: pd.DataFrame, rank_by: str, points: int = 101) -> dict:
     return out
 
 
+def regional_equity(cfg: dict, asthma: pd.DataFrame) -> dict:
+    """Numbers for the site's sentence on regional equity: between-region share and within-region indices."""
+    t = pd.read_csv(path(cfg, "reports", "equity_by_region.csv")).set_index(["scope", "measure"])["value_2023"]
+    regions = asthma[asthma["region"] != "US"].set_index("region")["person_days_2023"]
+    return {"between_share_2023": float(t[("US", "between")] / t[("US", "total")]),
+            "smoke_share_midwest_northeast_2023": float(regions[["Midwest", "Northeast"]].sum() / regions.sum()),
+            **{f"within_{r}_2023": float(t[(r, "within-region index")]) for r in regions.index}}
+
+
 def story(cfg: dict) -> dict:
     """Headline numbers and chart data, read from the analysis reports."""
     rep = lambda name: pd.read_csv(path(cfg, "reports", f"{name}.csv"))  # noqa: E731
@@ -101,6 +110,7 @@ def story(cfg: dict) -> dict:
         "gapfill": rep("daily_gapfill_by_year").rename(columns={"date": "year"})[["year", "share_estimated"]]
         .round(3).to_dict("records"),
         "flags": rep("flags_by_region").round(0).to_dict("records"),
+        "regional_equity": {k: round(v, 3) for k, v in regional_equity(cfg, asthma).items()},
     }
 
 
