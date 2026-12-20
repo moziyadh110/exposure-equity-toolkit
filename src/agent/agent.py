@@ -30,7 +30,11 @@ Rules:
 - Say the numbers are for {season} {year}, and compare them with the {b0} to {b1} average.
 - Explain in plain words what an "unhealthy smoke day" is, using the definition in the tool result.
 - Use only numbers that appear in the tool result, written the same way. Do not calculate or round new numbers.
+- Write every PM2.5 number with its unit right after it: "micrograms per cubic meter".
+- Never write "0.0". When a number of days is 0 or 0.0, write "no" (for example "no unhealthy smoke days") or "0".
 - If newly_exposed is true, say the county was "newly exposed" to smoke in {year} and may be less prepared for it.
+- If triple_burden is true, say it is a "triple burden" county: many unhealthy smoke days, many adults with asthma
+  and high social vulnerability, compared with other US counties. Use no extra numbers for this.
 - Under WHAT YOU CAN DO, give general steps for the audience: check the air quality, spend less time outdoors on
   smoky days, keep indoor air cleaner, and ask a health care provider about a plan for smoky days. Give no medical
   advice: do not mention medicines, inhalers or doses.
