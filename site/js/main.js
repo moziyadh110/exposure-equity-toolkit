@@ -75,12 +75,12 @@ function heroAndStats(story, counties) {
   const years = Object.entries(story.by_year);
   groupedBars($("#chart-years"), {
     groups: years.map(([y]) => y),
-    series: [{ name: "Unhealthy smoke days per county", color: css("--series-1"), values: years.map(([, v]) => v) }],
+    series: [{ name: "Unhealthy smoke days per county", color: css("--series-2"), values: years.map(([, v]) => v) }],
     fmt: fmt.num1, height: 200,
   });
-  // Highlight the study year in the second series color.
+  // Past years in the baseline color, the study year in the 2023 color.
   const bars = $("#chart-years").querySelectorAll(".bar");
-  bars[bars.length - 1].setAttribute("fill", css("--series-2"));
+  bars[bars.length - 1].setAttribute("fill", css("--series-1"));
 }
 
 function mapSection(shapes, counties) {
