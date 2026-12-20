@@ -4,6 +4,9 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+### Fixed
+- County search suggests at most 8 counties as you type, instead of opening a list of all 3,109 counties.
+
 ### Changed
 - Site, figures and one-page PDF use one "ember and slate" palette: ember for 2023 smoke, slate blue for the
   2018–2022 baseline, on warm paper. All data colors pass colorblind-safety checks in light and dark.

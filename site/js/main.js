@@ -98,10 +98,16 @@ function mapSection(shapes, counties) {
     });
   }
 
-  // County search: datalist of "Name, ST" labels.
+  // County search: suggest at most 8 "Name, ST" labels as the visitor types, never the whole list of 3,000+.
   const byLabel = new Map([...counties.values()].map((c) => [c.county.toLowerCase(), c.GEOID]));
+  const names = [...counties.values()].map((c) => c.county).sort((a, b) => a.localeCompare(b));
   const list = $("#county-list");
-  for (const c of [...counties.values()].sort((a, b) => a.county.localeCompare(b.county))) list.append(new Option(c.county));
+  $("#county-search").addEventListener("input", (e) => {
+    const q = e.target.value.trim().toLowerCase();
+    const starts = q.length < 2 ? [] : names.filter((n) => n.toLowerCase().startsWith(q));
+    const contains = q.length < 2 ? [] : names.filter((n) => !n.toLowerCase().startsWith(q) && n.toLowerCase().includes(q));
+    list.replaceChildren(...[...starts, ...contains].slice(0, 8).map((n) => new Option(n)));
+  });
   $(".search").addEventListener("submit", (e) => {
     e.preventDefault();
     const q = $("#county-search").value.trim().toLowerCase();
