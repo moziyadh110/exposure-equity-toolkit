@@ -14,11 +14,11 @@ import json
 import logging
 import re
 
-import anthropic
 import pandas as pd
 import textstat
+from openai import OpenAIError
 
-from src.agent.agent import load_table, profile, write_alert
+from src.agent.agent import load_table, make_client, profile, write_alert
 from src.common import load_config, path
 
 log = logging.getLogger(__name__)
@@ -83,7 +83,7 @@ def sample_counties(table: pd.DataFrame, n: int, seed: int) -> list[str]:
 
 def main(cfg: dict) -> pd.DataFrame:
     table, ev = load_table(cfg), cfg["evaluation"]
-    client = anthropic.Anthropic()
+    client = make_client(cfg)
     rows = []
     for geoid in sample_counties(table, ev["n_places"], ev["seed"]):
         prof = profile(table, geoid, cfg)
@@ -91,7 +91,7 @@ def main(cfg: dict) -> pd.DataFrame:
             calls = []
             try:
                 alert = write_alert(client, cfg, table, geoid, audience, calls)
-            except (anthropic.APIError, RuntimeError) as e:  # keep going; one failure shouldn't lose the run
+            except (OpenAIError, RuntimeError) as e:  # keep going; one failure shouldn't lose the run
                 log.warning("%s / %s failed: %s", geoid, audience, e)
                 rows.append({"GEOID": geoid, "county": prof["county"], "audience": audience, "error": str(e)})
                 continue

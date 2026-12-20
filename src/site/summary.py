@@ -127,8 +127,8 @@ health effects.</p>
       them, tested on monitors held out by region, with 90% conformal intervals.</li>
     <li><b>People at risk:</b> CDC PLACES asthma and COPD prevalence; CDC/ATSDR Social Vulnerability Index.
       Concentration indices use a state-cluster bootstrap.</li>
-    <li><b>Plain-language alerts:</b> a Claude agent writes county alerts from these numbers, checked for accurate
-      figures, reading level and non-causal wording. {escape(agent_line(cfg))}</li>
+    <li><b>Plain-language alerts:</b> an AI agent (DeepSeek) writes county alerts from these numbers, checked for
+      accurate figures, reading level and non-causal wording. {escape(agent_line(cfg))}</li>
   </ul>
   <h2>Limitations</h2>
   <p>County averages hide differences within counties. Prevalence is from 2022 surveys. Most PM2.5 values are modeled.

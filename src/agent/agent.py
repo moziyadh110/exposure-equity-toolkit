@@ -1,19 +1,19 @@
 """M11 AI agent: writes a wildfire smoke alert for one county and one audience.
 
 The model is given a county FIPS code and an audience, calls one tool (get_profile) for the county's numbers from
-the analysis table, and writes an alert in a fixed four-part format. Uses the Anthropic API (Claude Opus 5.5).
-Credentials come from the environment (ANTHROPIC_API_KEY or `ant auth login`), never from this repo.
+the analysis table, and writes an alert in a fixed four-part format. Uses DeepSeek through its OpenAI-format API.
+The key comes from the DEEPSEEK_API_KEY environment variable, never from this repo.
 
 Run one alert: python -m src.agent.agent 24510 "older adults"
 """
 
 import json
 import logging
+import os
 import sys
 
-import anthropic
 import pandas as pd
-from anthropic import beta_tool
+from openai import OpenAI
 
 from src.common import load_config, path
 
@@ -88,46 +88,59 @@ def system_prompt(cfg: dict) -> str:
                          year=cfg["spine"]["year"], b0=b0, b1=b1)
 
 
-def write_alert(client: anthropic.Anthropic, cfg: dict, table: pd.DataFrame, geoid: str, audience: str,
-                calls: list | None = None) -> str:
+TOOLS = [{"type": "function", "function": {
+    "name": "get_profile",
+    "description": "Get 2023 wildfire smoke exposure and health-risk numbers for one US county.",
+    "parameters": {"type": "object", "required": ["fips"], "properties": {
+        "fips": {"type": "string", "description": '5-digit county FIPS code, e.g. "24510".'}}},
+}}]
+
+
+def make_client(cfg: dict) -> OpenAI:
+    key = os.environ.get("DEEPSEEK_API_KEY")
+    if not key:
+        raise SystemExit("Set the DEEPSEEK_API_KEY environment variable to run the agent.")
+    return OpenAI(api_key=key, base_url=cfg["agent"]["base_url"])
+
+
+def get_profile(table: pd.DataFrame, arguments: str, cfg: dict) -> tuple[str, str]:
+    """Run the tool on the model's JSON arguments; return (fips, result JSON)."""
+    try:
+        fips = str(json.loads(arguments).get("fips", ""))
+    except json.JSONDecodeError:
+        return "", json.dumps({"error": "arguments must be JSON like {\"fips\": \"24510\"}"})
+    if fips not in table.index:
+        return fips, json.dumps({"error": f"unknown county FIPS code {fips}"})
+    return fips, json.dumps(profile(table, fips, cfg))
+
+
+def write_alert(client: OpenAI, cfg: dict, table: pd.DataFrame, geoid: str, audience: str,
+                calls: list | None = None, max_turns: int = 5) -> str:
     """Run the tool-calling loop for one county and audience; return the alert text.
 
     If `calls` is given, each tool call is appended to it as {"input": fips, "output": result JSON}.
     """
-
-    @beta_tool
-    def get_profile(fips: str) -> str:
-        """Get 2023 wildfire smoke exposure and health-risk numbers for one US county.
-
-        Args:
-            fips: 5-digit county FIPS code, e.g. "24510".
-        """
-        result = json.dumps(profile(table, fips, cfg) if fips in table.index
-                            else {"error": f"unknown county FIPS code {fips}"})
-        if calls is not None:
-            calls.append({"input": fips, "output": result})
-        return result
-
     a = cfg["agent"]
-    runner = client.beta.messages.tool_runner(
-        model=a["model"],
-        max_tokens=a["max_tokens"],
-        max_iterations=5,
-        system=system_prompt(cfg),
-        thinking={"type": "adaptive"},
-        output_config={"effort": a["effort"]},
-        betas=["server-side-fallback-2026-07-01"],
-        fallbacks="default",  # if Opus 5.5 declines, the API retries on a fallback model in the same call
-        tools=[get_profile],
-        messages=[{"role": "user", "content": f"Write the alert for county {geoid}, for {audience}."}],
-    )
-    final = runner.until_done()
-    if final.stop_reason != "end_turn":
-        raise RuntimeError(f"{geoid} / {audience}: stopped with {final.stop_reason}")
-    return "".join(b.text for b in final.content if b.type == "text").strip()
+    messages = [{"role": "system", "content": system_prompt(cfg)},
+                {"role": "user", "content": f"Write the alert for county {geoid}, for {audience}."}]
+    for _ in range(max_turns):
+        choice = client.chat.completions.create(model=a["model"], max_tokens=a["max_tokens"], messages=messages,
+                                                tools=TOOLS, reasoning_effort=a["effort"]).choices[0]
+        message = choice.message
+        messages.append(message)  # kept whole: DeepSeek needs its reasoning passed back while tools are in use
+        if not message.tool_calls:
+            if choice.finish_reason != "stop" or not message.content:
+                raise RuntimeError(f"{geoid} / {audience}: stopped with {choice.finish_reason}")
+            return message.content.strip()
+        for call in message.tool_calls:
+            fips, result = get_profile(table, call.function.arguments, cfg)
+            if calls is not None:
+                calls.append({"input": fips, "output": result})
+            messages.append({"role": "tool", "tool_call_id": call.id, "content": result})
+    raise RuntimeError(f"{geoid} / {audience}: no alert after {max_turns} turns")
 
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO)
     cfg = load_config()
-    print(write_alert(anthropic.Anthropic(), cfg, load_table(cfg), sys.argv[1], sys.argv[2]))
+    print(write_alert(make_client(cfg), cfg, load_table(cfg), sys.argv[1], sys.argv[2]))
