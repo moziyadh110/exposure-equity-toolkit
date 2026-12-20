@@ -7,7 +7,7 @@ import { setupAlerts } from "./alerts.js";
 const $ = (sel) => document.querySelector(sel);
 const css = (name) => `var(${name})`;
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
-const signed = (v) => `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(2)}`;
+const signed = (v) => (Math.abs(v) < 0.005 ? "0.00" : `${v > 0 ? "+" : "−"}${Math.abs(v).toFixed(2)}`);
 
 const fmt = {
   millions: (v) => `${(v / 1e6).toFixed(1)}M`,
@@ -18,6 +18,7 @@ const fmt = {
   pct1: (v) => `${(v * 100).toFixed(1)}%`,
   num1: (v) => v.toFixed(1),
   num2: (v) => v.toFixed(2),
+  signed: (v) => signed(v),
 };
 
 async function load(name) {
@@ -59,7 +60,7 @@ function tile(container, big, caption) {
 }
 
 function heroAndStats(story, counties) {
-  const values = { ...story.headline, counties_with_any: [...counties.values()].filter((c) => c.unhealthy_smoke_days > 0).length };
+  const values = { ...story.headline, ...story.regional_equity, counties_with_any: [...counties.values()].filter((c) => c.unhealthy_smoke_days > 0).length };
   for (const node of document.querySelectorAll("[data-count]")) {
     node.dataset.target = values[node.dataset.count];
   }
