@@ -109,3 +109,8 @@ sources:
     release: 2025
     brfss_year: 2023
   places_measures: [CASTHMA, COPD]
+  # Independent check of the daily PM2.5 model (M5): EPA Downscaler (monitors fused with CMAQ), county daily,
+  # via CDC Tracking. Covers 2001-2022, so it checks the baseline years only.
+  cdc_pm25:
+    url: https://data.cdc.gov/resource/53mz-4zqd.csv
+    covers_through: 2022
