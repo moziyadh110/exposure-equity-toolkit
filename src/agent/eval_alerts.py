@@ -6,7 +6,8 @@ Checks per alert:
 - format: the four section headings in order, and AirNow.gov
 - required: names the data year and season, uses "unhealthy smoke day", says "newly exposed" when flagged
 - no_banned: no causal wording or medical advice (evaluation.banned_phrases)
-Writes reports/agent_alerts.csv (one row per alert, with text) and reports/agent_eval.csv (pass rates).
+Writes reports/agent_alerts.csv (one row per alert, with its text and tool calls) and reports/agent_eval.csv
+(pass rates).
 """
 
 import json
@@ -87,15 +88,16 @@ def main(cfg: dict) -> pd.DataFrame:
     for geoid in sample_counties(table, ev["n_places"], ev["seed"]):
         prof = profile(table, geoid, cfg)
         for audience in cfg["agent"]["audiences"]:
+            calls = []
             try:
-                alert = write_alert(client, cfg, table, geoid, audience)
+                alert = write_alert(client, cfg, table, geoid, audience, calls)
             except (anthropic.APIError, RuntimeError) as e:  # keep going; one failure shouldn't lose the run
                 log.warning("%s / %s failed: %s", geoid, audience, e)
                 rows.append({"GEOID": geoid, "county": prof["county"], "audience": audience, "error": str(e)})
                 continue
             checks = evaluate(alert, prof, cfg)
             rows.append({"GEOID": geoid, "county": prof["county"], "audience": audience, **checks,
-                         "passed": all(checks[c] for c in CHECKS), "alert": alert})
+                         "passed": all(checks[c] for c in CHECKS), "alert": alert, "tool_calls": json.dumps(calls)})
             log.info("%s / %s: %s", prof["county"], audience, "pass" if rows[-1]["passed"] else "FAIL")
     alerts = pd.DataFrame(rows)
     alerts.to_csv(path(cfg, "reports", "agent_alerts.csv"), index=False)
