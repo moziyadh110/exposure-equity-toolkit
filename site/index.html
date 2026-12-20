@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Who breathed the 2023 smoke? | Wildfire smoke exposure by US county</title>
+  <meta name="description" content="A descriptive study of unhealthy wildfire smoke days in every contiguous US county in 2023, compared with 2018–2022, for adults with asthma and COPD.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23f47230'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <script>
+    // Apply a saved theme before first paint, so the page never flashes the wrong colors.
+    const saved = localStorage.getItem("theme");
+    if (saved) document.documentElement.dataset.theme = saved;
+  </script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <header class="nav">
+    <a class="brand" href="#top">Smoke<span>2023</span></a>
+    <nav aria-label="Sections">
+      <a href="#map">Map</a>
+      <a href="#plume">Plumes</a>
+      <a href="#equity">Who</a>
+      <a href="#flags">Flags</a>
+      <a href="#model">Model</a>
+      <a href="#alerts" data-needs="alerts">AI alerts</a>
+      <a href="#methods">Methods</a>
+    </nav>
+    <button class="theme" type="button" aria-label="Switch light or dark theme">◐</button>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="smoke" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="wrap">
+        <p class="eyebrow reveal">Public health data study · US counties · May–September</p>
+        <h1 class="reveal">Who breathed the <em>2023</em> smoke?</h1>
+        <p class="lede reveal">Canadian wildfires sent smoke deep into the United States in 2023. This study counts the
+          days each county had <strong>unhealthy smoke</strong>, a smoke plume over most residents and PM2.5 at
+          35.5&nbsp;µg/m³ or more, and asks who lived there, compared with 2018–2022.</p>
+        <div class="stats reveal">
+          <div><b data-count="asthma_smoke_days_2023" data-format="millions">0</b><span>asthma smoke-days<br>in 2023</span></div>
+          <div><b data-count="asthma_smoke_days_ratio" data-format="times">0</b><span>the 2018–2022<br>average</span></div>
+          <div><b data-count="counties_with_any" data-format="int">0</b><span>counties with at least<br>one unhealthy smoke day</span></div>
+          <div><b data-count="adults_with_asthma_in_counties_with_any_2023" data-format="millions">0</b><span>adults with asthma<br>lived in them</span></div>
+        </div>
+        <form class="search reveal" role="search">
+          <label for="county-search">Look up a county</label>
+          <div><input id="county-search" list="county-list" placeholder="e.g. Baltimore city, MD" autocomplete="off">
+            <button type="submit">Show</button></div>
+          <datalist id="county-list"></datalist>
+          <p class="hint" aria-live="polite"></p>
+        </form>
+      </div>
+      <figure class="years reveal">
+        <figcaption>Unhealthy smoke days per county, season average</figcaption>
+        <div id="chart-years"></div>
+      </figure>
+    </section>
+
+    <!-- Map -->
+    <section id="map" class="band">
+      <div class="wrap">
+        <p class="kicker reveal">01 · Where the smoke settled</p>
+        <h2 class="reveal">The smoke moved east</h2>
+        <p class="reveal">The West usually carries the smoke burden. In 2023 the Midwest and Northeast had far more
+          unhealthy smoke days than usual, while much of the West had fewer. Hover or tap a county.</p>
+        <div class="map-layout">
+          <div class="map-panel reveal">
+            <div class="toggle" role="group" aria-label="Map view">
+              <button type="button" data-mode="now" aria-pressed="true">2023</button>
+              <button type="button" data-mode="base" aria-pressed="false">2018–2022 average</button>
+              <button type="button" data-mode="change" aria-pressed="false">Change</button>
+            </div>
+            <div id="map-main" class="map"></div>
+            <div class="legend" id="legend-main"></div>
+          </div>
+          <aside class="card reveal" id="county-card" aria-live="polite">
+            <p class="card-empty">Pick a county on the map or search for one above.</p>
+          </aside>
+        </div>
+        <details class="table-view reveal"><summary>Table: the 25 counties with the most unhealthy smoke days in 2023</summary>
+          <div id="table-top"></div></details>
+      </div>
+    </section>
+
+    <!-- Plume validation -->
+    <section id="plume">
+      <div class="wrap two-col">
+        <div>
+          <p class="kicker reveal">02 · Plumes vs air quality</p>
+          <h2 class="reveal">Smoke overhead is not the same as unhealthy air</h2>
+          <p class="reveal">Satellite analysts draw smoke plumes every day, but much of that smoke stays high above the
+            ground. At air-quality monitors, <strong data-stat="unhealthy_days_with_plume_share" data-format="pct">95%</strong>
+            of unhealthy days had a plume overhead, yet only <strong data-stat="plume_days_unhealthy_share"
+            data-format="pct1">2%</strong> of plume days were unhealthy. That is why this study counts a day only when
+            ground-level PM2.5 confirms it.</p>
+        </div>
+        <figure class="chart reveal"><figcaption>Share of monitored county-days with PM2.5 ≥ 35.5, by the densest plume
+          over most residents</figcaption><div id="chart-plume"></div></figure>
+      </div>
+    </section>
+
+    <!-- Equity -->
+    <section id="equity" class="band">
+      <div class="wrap">
+        <p class="kicker reveal">03 · Who got the smoke</p>
+        <h2 class="reveal">In 2023, less vulnerable counties got more of it</h2>
+        <p class="reveal">Counties are ranked by the CDC Social Vulnerability Index (SVI) and weighted by their adults with
+          asthma. In 2023 unhealthy smoke fell more on the least vulnerable fifth, mostly Midwest and Northeast counties
+          far from the usual western fire zones. This describes where the smoke went; it does not measure who was harmed.</p>
+        <div class="regions reveal" id="regions"></div>
+        <div class="grid-2">
+          <figure class="chart reveal"><figcaption>Unhealthy smoke days per adult with asthma, by county SVI fifth (95% CI)</figcaption>
+            <div id="chart-quintiles"></div></figure>
+          <figure class="chart reveal"><figcaption>Concentration curves: a curve above the diagonal means less vulnerable
+            counties had more than their share</figcaption><div id="chart-curve"></div></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flags -->
+    <section id="flags">
+      <div class="wrap">
+        <p class="kicker reveal">04 · Where alerts may matter most</p>
+        <h2 class="reveal">Triple burden and newly exposed counties</h2>
+        <p class="reveal"><strong>Triple burden:</strong> top 10% of unhealthy smoke days, top quarter of asthma
+          prevalence and high social vulnerability. <strong>Newly exposed:</strong> little smoke in 2018–2022 but in the
+          top quarter in 2023, places that may be less prepared.</p>
+        <div class="flag-stats reveal" id="flag-stats"></div>
+        <div class="map-panel reveal">
+          <div id="map-flags" class="map"></div>
+          <div class="legend" id="legend-flags"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Model honesty -->
+    <section id="model" class="band">
+      <div class="wrap">
+        <p class="kicker reveal">05 · How much to trust the numbers</p>
+        <h2 class="reveal">Most counties have no monitor, so PM2.5 is estimated</h2>
+        <p class="reveal">About <strong data-stat="gapfill_range">84%</strong> of county-days have no PM2.5 monitor. A model
+          fills them in. Testing it on monitors it never saw shows that random cross-validation flatters every method;
+          held out by region, the machine-learning model ties simple distance weighting on error but catches more
+          unhealthy days.</p>
+        <div class="grid-2">
+          <figure class="chart reveal"><figcaption>Error on held-out monitors (RMSE, µg/m³, lower is better)</figcaption>
+            <div id="chart-rmse"></div></figure>
+          <figure class="chart reveal"><figcaption>Share of unhealthy days caught at held-out monitors</figcaption>
+            <div id="chart-recall"></div></figure>
+        </div>
+        <figure class="chart reveal"><figcaption>90% prediction intervals: share of days whose true PM2.5 fell inside,
+          all days vs unhealthy days</figcaption><div id="chart-conformal"></div></figure>
+      </div>
+    </section>
+
+    <!-- AI alerts (shown only when alerts.json exists) -->
+    <section id="alerts" data-needs="alerts" hidden>
+      <div class="wrap">
+        <p class="kicker reveal">06 · AI alerts</p>
+        <h2 class="reveal">An AI agent turns county numbers into plain-language alerts</h2>
+        <p class="reveal">Claude looks up a county's numbers with one tool, then writes an alert for one audience. Every
+          alert is checked automatically: numbers must match the data, reading level grade 8 or lower, no causal claims
+          and no medical advice. <span id="alert-rate"></span></p>
+        <div class="alert-controls reveal">
+          <label>County <select id="alert-county"></select></label>
+          <label>Audience <select id="alert-audience"></select></label>
+          <button type="button" id="alert-replay">Replay</button>
+        </div>
+        <div class="replay reveal">
+          <p class="replay-note">Replay of a recorded evaluation run: the tool call, the tool's answer and the alert are
+            the saved originals.</p>
+          <ol class="steps" id="replay-steps"></ol>
+          <ul class="checks" id="replay-checks"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Methods -->
+    <section id="methods">
+      <div class="wrap">
+        <p class="kicker reveal">07 · Methods</p>
+        <h2 class="reveal">From satellite plumes to county alerts</h2>
+        <ol class="pipeline reveal">
+          <li><b>Ingest</b>NOAA smoke plumes for 918 days, EPA monitor PM2.5, Census tracts, CDC PLACES and SVI.</li>
+          <li><b>Smoke cover</b>Share of each county's residents under a plume, from 83,776 tract population points.</li>
+          <li><b>Daily PM2.5</b>Monitor values where they exist; a model with prediction intervals everywhere else.</li>
+          <li><b>Unhealthy smoke day</b>Plume over at least half the residents and PM2.5 ≥ 35.5 µg/m³.</li>
+          <li><b>Burden and equity</b>People at risk × days; concentration index by SVI with state-level bootstrap.</li>
+          <li><b>Flags</b>Triple-burden and newly exposed counties.</li>
+          <li><b>Agent</b>Claude writes alerts from the numbers; automatic checks grade every alert.</li>
+        </ol>
+        <div class="grid-2 notes">
+          <div class="reveal">
+            <h3>Limitations</h3>
+            <ul>
+              <li>Descriptive only: no claims that smoke caused any health outcome.</li>
+              <li>County averages hide differences within counties (ecological data).</li>
+              <li>Most county-days rely on estimated PM2.5; intervals are wide on smoky days.</li>
+              <li>Asthma and COPD prevalence come from 2022 survey-based estimates (PLACES 2024 release).</li>
+              <li>Satellite analysts drew plumes differently from 2021, so plume-only counts are not compared across years.</li>
+            </ul>
+          </div>
+          <div class="reveal">
+            <h3>For researchers</h3>
+            <ul>
+              <li>Every threshold lives in one config file; every stage is one command.</li>
+              <li>Built as reusable modules (adapters, feature store, exposure model, equity metrics, agent, evaluation).</li>
+              <li>Data: NOAA HMS, EPA AirData, US Census, CDC PLACES 2024, CDC/ATSDR SVI 2022. All public domain.</li>
+            </ul>
+            <p><a class="button" href="https://github.com/moziyadh110/exposure-equity-toolkit">Code, data notes and how to reproduce</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Built by Ziyadh. A descriptive exposure study; nothing here is medical advice. For today's air quality, see
+        <a href="https://www.airnow.gov">AirNow.gov</a>.</p>
+    </div>
+  </footer>
+  <div class="tooltip" role="status" hidden></div>
+</body>
+</html>
