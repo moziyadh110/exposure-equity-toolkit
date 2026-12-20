@@ -4,34 +4,34 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-20
+
 ### Added
-- README: Related work section with six studies, and how to reproduce on macOS or Linux.
 - Regional equity (`reports/equity_by_region.csv`): the concentration index within each Census region, and the national
   index split exactly into between-region and within-region parts, with state-cluster bootstrap CIs. About 70% of
-  the 2023 index (−0.14 of −0.20) is between regions; within regions it ranges from 0.00 (Midwest) to −0.33 (South).
-
-### Fixed
-- Related work: the Meek 2023 citation gives its pages, 933–935, like the McArdle entry.
-- Site reads correctly without JavaScript: `run.py site` writes the real numbers into `index.html`, and the scroll
-  reveal only hides blocks once the script has loaded.
-- County search suggests at most 8 counties as you type, instead of opening a list of all 3,109 counties.
+  the 2023 index (−0.14 of −0.20) is between regions; within regions it ranges from 0.03 (Northeast) to −0.33 (South).
+- README: Related work section with six studies, and how to reproduce on macOS or Linux.
 
 ### Changed
+- Alert evaluation adds three checks: a unit on every PM2.5 value, no "0.0", and a mention of the county's
+  triple-burden or newly-exposed flag. The prompt asks for all three; rerun on DeepSeek V4 Pro: 90 of 90 alerts
+  passed every check (median grade 5.6), up from 8 of 90 for the old alerts under the new checks.
 - README and site section 03 report the within-region concentration index for all four Census regions,
   each with its 95% CI (the West was missing).
 - One-page PDF adds the between/within-region split of the equity index and lists every alert check
   (PM2.5 units, plain zeros, the county's flags).
-- Alert evaluation adds three checks: a unit on every PM2.5 value, no "0.0", and a mention of the county's
-  triple-burden or newly-exposed flag. The prompt asks for all three; rerun on DeepSeek V4 Pro: 90 of 90 alerts
-  passed every check (median grade 5.6), up from 8 of 90 for the old alerts under the new checks.
 - Site, figures and one-page PDF use one "ember and slate" palette: ember for 2023 smoke, slate blue for the
   2018–2022 baseline, on warm paper. All data colors pass colorblind-safety checks in light and dark.
 
 ### Fixed
+- Site reads correctly without JavaScript: `run.py site` writes the real numbers into `index.html`, and the scroll
+  reveal only hides blocks once the script has loaded.
 - Site layout: tighter, consistent spacing, smaller headings and a simpler hero; the alert replay no longer runs
   off phone screens.
 - Site theme: the page follows a change in the system's light/dark setting even after the theme button was used,
   and zero-day counties are darker in light mode so the maps' outline and state borders show.
+- County search suggests at most 8 counties as you type, instead of opening a list of all 3,109 counties.
+- Related work: the Meek 2023 citation gives its pages, 933–935, like the McArdle entry.
 
 ## [0.1.1] - 2026-12-20
 
@@ -94,6 +94,7 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 - PLAN.md module table no longer lists files that do not exist (`spatial.py`, `qualitative/`).
 - `config.yaml` is read as UTF-8 on Windows.
 
-[Unreleased]: https://github.com/moziyadh110/exposure-equity-toolkit/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/moziyadh110/exposure-equity-toolkit/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/moziyadh110/exposure-equity-toolkit/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/moziyadh110/exposure-equity-toolkit/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/moziyadh110/exposure-equity-toolkit/releases/tag/v0.1.0
