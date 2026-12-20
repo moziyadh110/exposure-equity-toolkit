@@ -11,12 +11,15 @@ log = logging.getLogger(__name__)
 
 
 def load(cfg: dict) -> gpd.GeoDataFrame:
-    """Counties in the equal-area CRS: GEOID, name, state, lat, lon (geometric centroid), geometry."""
+    """Counties in the equal-area CRS: GEOID, name, state, lat, lon (geometric centroid), geometry.
+
+    name is the Census full name (NAMELSAD), e.g. "Baltimore city" vs "Baltimore County".
+    """
     raw = gpd.read_file(path(cfg, "raw", "counties", "cb_2023_us_county_500k.zip"))
     gdf = drop_excluded_states(raw).to_crs(cfg["crs_equal_area"])
     centroid = gdf.geometry.centroid.to_crs("EPSG:4326")
     out = gpd.GeoDataFrame(
-        {"GEOID": gdf["GEOID"], "name": gdf["NAME"], "state": gdf["STUSPS"], "lat": centroid.y, "lon": centroid.x},
+        {"GEOID": gdf["GEOID"], "name": gdf["NAMELSAD"], "state": gdf["STUSPS"], "lat": centroid.y, "lon": centroid.x},
         geometry=gdf.geometry,
     )
     log.info("Counties: %d", len(out))

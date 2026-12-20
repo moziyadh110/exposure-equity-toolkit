@@ -94,7 +94,7 @@ def data_dictionary(df: pd.DataFrame, cfg: dict) -> str:
     year, (b0, b1) = cfg["spine"]["year"], cfg["spine"]["baseline"]
     described = {
         "GEOID": "County FIPS code (5 digits); Connecticut uses planning regions 09110-09190",
-        "name": "County name", "state": "State abbreviation", "region": "Census region",
+        "name": "County full name, e.g. Baltimore city", "state": "State abbreviation", "region": "Census region",
         "pop_2020": "2020 Census population (sum of tracts)",
         "pop_lat": "Latitude of the population-weighted centroid",
         "pop_lon": "Longitude of the population-weighted centroid",

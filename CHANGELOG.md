@@ -26,8 +26,13 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 - Analysis stage (`run.py analysis`): plume validation against monitors, burden by region, SVI quintiles and
   concentration indices with state-cluster bootstrap CIs, triple-burden and newly exposed flags, a June 2023
   MD/NY sanity check, the PLACES 2025 headline rerun, and 7 figures in `reports/figures/`.
+- Agent (`src/agent/agent.py`): Claude Opus 5.5 writes a county smoke alert for one audience from a
+  `get_profile` tool over the analysis table, with server-side refusal fallbacks enabled.
+- Alert evaluation (`run.py agent-eval`): 30 counties x 3 audiences, checked for numeric faithfulness, grade 8
+  readability, format, required content, and banned causal or medical-advice wording.
 
 ### Changed
+- County names use the Census full name ("Baltimore city", "Baltimore County") so alerts are unambiguous.
 - Conformal intervals use a separate width per year and predicted-PM2.5 bin instead of one width per year, which
   covered only 4-21% of unhealthy days.
 - PLACES uses the 2024 release (2022 BRFSS): the 2025 release has no asthma/COPD estimates for KY and PA.

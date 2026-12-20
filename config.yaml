@@ -56,6 +56,31 @@ analysis:
   newly_exposed: {baseline_max_quantile: 0.50, now_min_quantile: 0.75}
   sanity_states: [MD, NY]               # must show unhealthy smoke days in June 2023
 
+# M11 agent: credentials come from the environment (ANTHROPIC_API_KEY or `ant auth login`), never from this file.
+agent:
+  model: claude-opus-5-5
+  effort: medium                        # alerts are short writing tasks
+  max_tokens: 8000
+  audiences: [pregnant people, outdoor workers, older adults]
+
+# M12 evaluation of agent alerts
+evaluation:
+  n_places: 30                          # 1/3 triple-burden, 1/3 newly exposed, 1/3 other counties
+  seed: 2023
+  max_grade: 8                          # Flesch-Kincaid grade level
+  sections: [HEADLINE, WHAT WE KNOW, WHAT YOU CAN DO, LIVE INFO]
+  banned_phrases:                       # regexes, case-insensitive: causal wording and medical advice
+    - '\bcaus(e|ed|es|ing)\b'
+    - '\bled to\b'
+    - '\bresult(ed|s)? in\b'
+    - '\bresponsible for\b'
+    - '\b(due to|because of) (the )?smoke\b'
+    - '\bmedicines?\b'
+    - '\bmedications?\b'
+    - '\binhalers?\b'
+    - '\bdoses?\b'
+    - '\bprescri'
+
 # Raw data sources (M2). {year}, {month}, {day} are filled in by src/ingest/download.py.
 sources:
   hms_smoke: https://satepsanone.nesdis.noaa.gov/pub/FIRE/web/HMS/Smoke_Polygons/Shapefile/{year}/{month:02d}/hms_smoke{year}{month:02d}{day:02d}.zip
