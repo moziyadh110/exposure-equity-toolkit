@@ -1,7 +1,7 @@
-anthropic==2.23.0
 geopandas==1.2.1
 matplotlib==3.11.2
 numpy==2.5.5
+openai==3.74.1
 pandas==3.1.2
 pyarrow==26.0.1
 pyogrio==0.13.0

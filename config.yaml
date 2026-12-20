@@ -57,10 +57,11 @@ analysis:
   newly_exposed: {baseline_max_quantile: 0.50, now_min_quantile: 0.75}
   sanity_states: [MD, NY]               # must show unhealthy smoke days in June 2023
 
-# M11 agent: credentials come from the environment (ANTHROPIC_API_KEY or `ant auth login`), never from this file.
+# M11 agent: the key comes from the DEEPSEEK_API_KEY environment variable, never from this file.
 agent:
-  model: claude-opus-5-5
-  effort: medium                        # alerts are short writing tasks
+  base_url: https://api.deepseek.com    # OpenAI-format endpoint
+  model: deepseek-v4-pro
+  effort: high                          # DeepSeek reasoning_effort: low, high or max
   max_tokens: 8000
   audiences: [pregnant people, outdoor workers, older adults]
 

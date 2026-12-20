@@ -1,6 +1,9 @@
+import json
+from types import SimpleNamespace as NS
+
 import pandas as pd
 
-from src.agent.agent import profile, system_prompt
+from src.agent.agent import profile, system_prompt, write_alert
 from src.agent.eval_alerts import evaluate, faithful, has_banned, has_format, sample_counties
 from src.common import load_config
 
@@ -68,3 +71,26 @@ def test_sample_counties_draws_a_third_from_each_group():
 def test_system_prompt_lists_sections_and_years():
     s = system_prompt(CFG)
     assert all(h in s for h in SECTIONS) and "2018 to 2022" in s
+
+
+class FakeClient:
+    """Stands in for the OpenAI client: first asks for a tool, then answers. Records what it was sent."""
+
+    def __init__(self, replies):
+        self.replies, self.sent = list(replies), []
+        self.chat = NS(completions=NS(create=self.create))
+
+    def create(self, **kwargs):
+        self.sent.append(list(kwargs["messages"]))
+        return NS(choices=[self.replies.pop(0)])
+
+
+def test_write_alert_runs_the_tool_and_returns_the_answer():
+    call = NS(id="c1", function=NS(arguments=json.dumps({"fips": "24004"})))
+    client = FakeClient([NS(finish_reason="tool_calls", message=NS(tool_calls=[call], content=None)),
+                         NS(finish_reason="stop", message=NS(tool_calls=None, content=" HEADLINE ... "))])
+    calls = []
+    assert write_alert(client, CFG, table(), "24004", "older adults", calls) == "HEADLINE ..."
+    assert calls[0]["input"] == "24004" and json.loads(calls[0]["output"])["unhealthy_smoke_days"] == 4
+    tool_msg = client.sent[1][-1]
+    assert tool_msg["role"] == "tool" and tool_msg["tool_call_id"] == "c1"
