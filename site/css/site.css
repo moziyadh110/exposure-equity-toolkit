@@ -11,7 +11,7 @@
   --series-1: #257de0;
   --series-2: #f47230;
   --series-3: #00b894;
-  --zero: #efefef;
+  --zero: #dcdcdc;  /* zero-day counties: dark enough that the map's outline shows on white */
   --seq-1: #84b9f3; --seq-2: #338ced; --seq-3: #2370cd; --seq-4: #1757ac; --seq-5: #0e3d7e;
   --less-2: #1b64be; --less-1: #84b9f3;
   --more-1: #f08f8f; --more-2: #ec4647; --more-3: #b3282a;
