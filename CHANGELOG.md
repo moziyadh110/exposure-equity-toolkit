@@ -4,6 +4,10 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+### Changed
+- Site, figures and one-page PDF use one "ember and slate" palette: ember for 2023 smoke, slate blue for the
+  2018–2022 baseline, on warm paper. All data colors pass colorblind-safety checks in light and dark.
+
 ### Fixed
 - Site layout: tighter, consistent spacing, smaller headings and a simpler hero; the alert replay no longer runs
   off phone screens.

@@ -70,20 +70,20 @@ def html(n: dict, cfg: dict) -> str:
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600&display=swap">
 <style>
   @page {{ size: letter; margin: 0.45in 0.55in; }}
-  body {{ font: 9.1pt/1.4 Inter, "Segoe UI", sans-serif; color: #1d1d1f; margin: 0; }}
+  body {{ font: 9.1pt/1.4 Inter, "Segoe UI", sans-serif; color: #1f1a17; margin: 0; }}
   h1 {{ font: 600 22pt/1.1 Fraunces, Georgia, serif; margin: 0 0 2pt; }}
   h2 {{ font: 600 11pt/1.2 Fraunces, Georgia, serif; margin: 9pt 0 3pt; }}
-  .kicker {{ font-size: 7.5pt; letter-spacing: .12em; text-transform: uppercase; color: #e76624; margin: 0 0 4pt; }}
-  .by {{ color: #555; margin: 0 0 8pt; }}
+  .kicker {{ font-size: 7.5pt; letter-spacing: .12em; text-transform: uppercase; color: #d24100; margin: 0 0 4pt; }}
+  .by {{ color: #6b625b; margin: 0 0 8pt; }}
   .lede {{ font-size: 10pt; margin: 0 0 8pt; }}
   .stats {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 6pt; margin: 0 0 8pt; }}
-  .stat {{ background: #f5f3ef; border-radius: 6pt; padding: 6pt 8pt; }}
+  .stat {{ background: #f8f4ee; border-radius: 6pt; padding: 6pt 8pt; }}
   .stat b {{ display: block; font: 600 16pt/1.1 Fraunces, Georgia, serif; }}
-  .stat span {{ font-size: 7.8pt; color: #444; }}
+  .stat span {{ font-size: 7.8pt; color: #6b625b; }}
   .cols {{ display: grid; grid-template-columns: 1fr 1fr; gap: 14pt; }}
   img {{ width: 100%; display: block; }}
   ul {{ margin: 0; padding-left: 12pt; }} li {{ margin: 0 0 2pt; }} p {{ margin: 0 0 4pt; }}
-  .foot {{ border-top: 1px solid #ddd; margin-top: 8pt; padding-top: 4pt; font-size: 7.8pt; color: #555; }}
+  .foot {{ border-top: 1px solid #ebe4da; margin-top: 8pt; padding-top: 4pt; font-size: 7.8pt; color: #6b625b; }}
 </style></head><body>
 <p class="kicker">Exposure Equity Toolkit · research summary</p>
 <h1>Who breathed the {n['year']} smoke?</h1>

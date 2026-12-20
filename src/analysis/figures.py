@@ -1,5 +1,6 @@
 """M14 figures (static PNGs in reports/figures/, committed). Colors come from a validated palette:
-blue sequential ramp for magnitude, blue/red with a gray midpoint for change, fixed categorical slots for series.
+the site's "ember and slate" palette: ember ramp for smoke days, slate/ember with a neutral midpoint for change,
+ember for 2023 and slate for the baseline. Same hexes as site/css/site.css (light theme).
 """
 
 import logging
@@ -17,14 +18,14 @@ from src.common import load_config, path  # noqa: E402
 from src.core import equity  # noqa: E402
 
 log = logging.getLogger(__name__)
-INK, INK2, NONE = "#191919", "#666666", "#efefef"
-SERIES = ["#257de0", "#f47230", "#00b894"]                       # categorical slots 1-3
-SEQUENTIAL = ["#84b9f3", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]  # blue steps 250-700
-DIVERGING = ["#1b64be", "#84b9f3", NONE, "#f08f8f", "#ec4647", "#b3282a"]
+INK, INK2, NONE = "#1f1a17", "#6b625b", "#dcd6cf"
+SERIES = ["#d24100", "#0e6a9b", "#049d7b"]                       # 2023 ember, baseline slate, teal
+SEQUENTIAL = ["#efa464", "#e47b3f", "#d44f13", "#af2e13", "#7c1e18"]  # amber to deep ember
+DIVERGING = ["#0e6a9b", "#95bdda", NONE, "#eaae93", "#d75928", "#9a2a1e"]
 SOURCE = "Sources: NOAA HMS, EPA AirData, CDC PLACES 2024, CDC/ATSDR SVI 2022. Descriptive, not causal."
 
 plt.rcParams.update({"font.size": 10, "text.color": INK, "axes.labelcolor": INK2, "xtick.color": INK2,
-                     "ytick.color": INK2, "axes.edgecolor": "#cccccc", "axes.spines.top": False,
+                     "ytick.color": INK2, "axes.edgecolor": "#c8beb2", "axes.spines.top": False,
                      "axes.spines.right": False, "legend.frameon": False, "figure.dpi": 120})
 
 
@@ -85,7 +86,7 @@ def labeled_bars(ax, groups, series: dict, fmt="{:.2f}", err: dict | None = None
             ax.annotate(fmt.format(val), (p, top), ha="center", va="bottom", fontsize=7.5, color=INK,
                         xytext=(0, 3), textcoords="offset points")
     ax.set_xticks(x, groups)
-    ax.grid(axis="y", color="#eeeeee")
+    ax.grid(axis="y", color="#ebe4da")
     ax.set_axisbelow(True)
 
 
