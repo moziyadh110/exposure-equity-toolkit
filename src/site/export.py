@@ -4,10 +4,13 @@
 - counties.json: per-county numbers, the same ones the agent's get_profile tool returns
 - story.json: headline numbers and the data behind each chart
 - alerts.json: agent alerts with their checks (only once `run.py agent-eval` has run)
+It also writes the real numbers into site/index.html, so the page reads correctly without JavaScript.
 """
 
 import json
 import logging
+import math
+import re
 
 import numpy as np
 import pandas as pd
@@ -128,6 +131,42 @@ def alerts(cfg: dict) -> list | None:
     return records
 
 
+def _round(v: float) -> int:
+    return math.floor(v + 0.5)  # like JavaScript's Math.round, so HTML and script show the same text
+
+
+FORMATS = {  # same output as the `fmt` table in site/js/main.js
+    "millions": lambda v: f"{v / 1e6:.1f}M",
+    "thousands": lambda v: f"{_round(v / 1e3)}k",
+    "times": lambda v: f"{v:.1f}×",
+    "int": lambda v: f"{_round(v):,}",
+    "pct": lambda v: f"{_round(v * 100)}%",
+    "pct1": lambda v: f"{v * 100:.1f}%",
+    "num1": lambda v: f"{v:.1f}",
+    "num2": lambda v: f"{v:.2f}",
+    "signed": lambda v: "0.00" if abs(v) < 0.005 else f"{'+' if v > 0 else '−'}{abs(v):.2f}",
+}
+FILLED = re.compile(r'(<(\w+)\b[^>]*\bdata-(?:stat|count)="([^"]+)"[^>]*>)([^<]*)(</\2>)')
+
+
+def page_values(story_data: dict, counties: dict) -> dict:
+    """Every value a data-stat or data-count element in index.html can ask for."""
+    days = counties["fields"].index("unhealthy_smoke_days")
+    shares = [g["share_estimated"] for g in story_data["gapfill"]]
+    return {**story_data["headline"], **story_data.get("regional_equity", {}),
+            "counties_with_any": sum(1 for r in counties["rows"] if r[days] > 0),
+            "gapfill_range": f"{_round(min(shares) * 100)}–{_round(max(shares) * 100)}%"}
+
+
+def fill_html(html: str, values: dict) -> str:
+    """Put each value, formatted as the script would, inside its element. Fails on a key the data lacks."""
+    def put(m):
+        fmt = re.search(r'data-format="([^"]+)"', m[1])
+        v = values[m[3]]
+        return m[1] + (FORMATS[fmt[1]](float(v)) if fmt else str(v)) + m[5]
+    return FILLED.sub(put, html)
+
+
 def write(cfg: dict, name: str, obj) -> None:
     dest = path(cfg, "site_data", f"{name}.json")
     dest.write_text(json.dumps(obj, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
@@ -136,8 +175,13 @@ def write(cfg: dict, name: str, obj) -> None:
 
 def main(cfg: dict) -> None:
     write(cfg, "map", map_shapes(cfg))
-    write(cfg, "counties", county_rows(cfg))
-    write(cfg, "story", story(cfg))
+    counties, story_data = county_rows(cfg), story(cfg)
+    write(cfg, "counties", counties)
+    write(cfg, "story", story_data)
+    page = path(cfg, "site_data").parent / "index.html"
+    html = fill_html(page.read_text(encoding="utf-8"), page_values(story_data, counties))
+    page.write_text(html, encoding="utf-8")
+    log.info("Filled %d numbers into %s", len(FILLED.findall(html)), page)
     found = alerts(cfg)
     if found is None:
         log.info("No agent alerts yet (run.py agent-eval): the site hides its alerts section")
