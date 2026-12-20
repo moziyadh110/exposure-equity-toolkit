@@ -34,3 +34,19 @@ def test_cluster_bootstrap_resamples_whole_clusters():
     df = pd.DataFrame({"state": ["A", "A", "B"], "x": [1, 1, 5]})
     sizes = set(equity.cluster_bootstrap(df, "state", len, n=50, seed=0))
     assert sizes <= {2, 3, 4}  # AA+B, AA+AA, B+B ... always whole states
+
+
+def test_decomposition_adds_up_and_has_the_right_limits():
+    rng = np.random.default_rng(1)
+    n = 400
+    h, svi, w = rng.gamma(2, 2, n), rng.random(n), rng.integers(100, 1000, n).astype(float)
+    group = np.repeat(["A", "B", "C", "D"], n // 4)
+    d = equity.decompose_by_group(h, svi, w, group)
+    assert np.isclose(d["total"], equity.concentration_index(h, svi, w))
+    assert np.isclose(d["between"] + d["within"], d["total"])
+    assert np.isclose(sum(d[f"within_{g}"] for g in "ABCD"), d["within"])
+    # Exposure constant inside each group: everything is between groups.
+    flat = pd.Series(group).map({"A": 1.0, "B": 2.0, "C": 3.0, "D": 4.0}).to_numpy()
+    assert np.isclose(equity.decompose_by_group(flat, svi, w, group)["within"], 0)
+    # One group: nothing is between groups.
+    assert np.isclose(equity.decompose_by_group(h, svi, w, np.zeros(n))["between"], 0)
