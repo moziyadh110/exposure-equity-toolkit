@@ -70,8 +70,10 @@ An **unhealthy smoke day** is a day when a NOAA satellite smoke plume covers at 
 An AI agent (`src/agent/agent.py`, DeepSeek V4 Pro through its OpenAI-format API) writes a short county smoke alert for one audience (pregnant people, outdoor
 workers or older adults). It looks up the county's numbers with one tool. An automatic
 evaluation (`run.py agent-eval`) checks 90 alerts (30 counties × 3 audiences) for numbers that match the data, a
-grade 8 reading level or lower, the required sections, and no causal or medical-advice wording. *The evaluation has
-not been run yet; pass rates will be added here.*
+grade 8 reading level or lower, the required sections, and no causal or medical-advice wording. **All 90 alerts passed
+every check**, with reading levels from grade 4.6 to 6.5 (median 5.5); each alert looked up the right county with
+exactly one tool call. Automatic checks catch wrong numbers and banned wording, not every awkward phrase: a few alerts
+say "0.0 days" or leave the unit off PM2.5. The site replays real runs from this evaluation.
 
 ## Limitations
 

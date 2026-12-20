@@ -38,7 +38,7 @@ Each stage: run it, report row counts and key numbers, fix problems, commit, sto
 5. [x] Daily exposure: held-out-monitor experiment, conformal widths, share of county-days gap-filled per year
 6. [x] Features + annual model
 7. [x] Analysis: plume validation, burden, equity, triple-burden, newly exposed. Sanity: MD and NY have unhealthy smoke days in June 2023
-8. [ ] Agent: eval pass rates + 3 example alerts (DeepSeek; needs DEEPSEEK_API_KEY in the environment)
+8. [x] Agent: eval pass rates + 3 example alerts (DeepSeek; needs DEEPSEEK_API_KEY in the environment)
 9. [x] Site: static page in `site/` (GitHub Pages), data from `run.py site`; preview with `py -m http.server -d site`
 10. [x] README results, limitations, reproduce, structure, modules table
 11. [x] Release v0.1.0 (agent pass rates to follow in a patch release)

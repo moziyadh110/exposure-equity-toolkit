@@ -13,6 +13,8 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 - The alert agent runs on DeepSeek V4 Pro through its OpenAI-format API instead of Claude Opus 5.5
   (key from `DEEPSEEK_API_KEY`). The tool, prompt and evaluation are unchanged; the `openai` package replaces
   `anthropic`.
+- Agent evaluation run on DeepSeek V4 Pro: 90 of 90 alerts passed every check (median grade 5.5). The site's alerts
+  section and the one-page summary now show these results.
 
 ## [0.1.0] - 2026-12-20
 
