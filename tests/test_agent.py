@@ -4,7 +4,16 @@ from types import SimpleNamespace as NS
 import pandas as pd
 
 from src.agent.agent import profile, system_prompt, write_alert
-from src.agent.eval_alerts import evaluate, faithful, has_banned, has_format, sample_counties
+from src.agent.eval_alerts import (
+    evaluate,
+    faithful,
+    has_banned,
+    has_flags,
+    has_format,
+    has_plain_zero,
+    has_units,
+    sample_counties,
+)
 from src.common import load_config
 
 CFG = load_config()
@@ -22,7 +31,7 @@ def table():
     }, index=pd.Index([f"2400{i}" for i in range(n)], name="GEOID"))
 
 
-def alert(body="On 4 unhealthy smoke days in May to September 2023, PM2.5 averaged 9.1."):
+def alert(body="On 4 unhealthy smoke days in May to September 2023, PM2.5 averaged 9.1 micrograms per cubic meter."):
     return "\n".join(["HEADLINE", "Smoke alert", "WHAT WE KNOW", body, "WHAT YOU CAN DO", "Stay inside.",
                       "LIVE INFO", "Check AirNow.gov."])
 
@@ -56,10 +65,26 @@ def test_banned_catches_causal_wording_and_medicine():
     assert not has_banned("Smoke reached this county on 4 days.", pats)
 
 
-def test_evaluate_passes_good_alert_and_requires_newly_exposed():
+def test_evaluate_passes_good_alert_and_requires_flags():
     ok = evaluate(alert(), profile(table(), "24004", CFG), CFG)
-    assert all(ok[c] for c in ["faithful", "format", "required", "no_banned"])
-    assert not evaluate(alert(), profile(table(), "24008", CFG), CFG)["required"]  # newly exposed not mentioned
+    assert all(ok[c] for c in ["faithful", "format", "required", "units", "plain_zero", "flags", "no_banned"])
+    assert not evaluate(alert(), profile(table(), "24008", CFG), CFG)["flags"]  # newly exposed not mentioned
+
+
+def test_units_needed_on_every_pm25_value_but_not_on_percents():
+    p = profile(table(), "24004", CFG)  # season average 9.1, threshold 35.5
+    assert has_units("PM2.5 averaged 9.1 µg/m³ and reached 35.5 micrograms per cubic meter.", p, CFG)
+    assert not has_units("PM2.5 averaged 9.1 this season.", p, CFG)
+    assert not has_units("It reached 35.5 on bad days.", p, CFG)
+    assert has_units("About 9.1% of adults here.", p, CFG)  # a percent, not PM2.5
+    assert has_units("There were 4 days.", p, CFG)
+
+
+def test_plain_zero_and_flags():
+    assert not has_plain_zero("It had 0.0 unhealthy smoke days.") and has_plain_zero("It had no unhealthy smoke days.")
+    assert has_plain_zero("PM2.5 averaged 10.05 and 30.0 here.")
+    triple = profile(table(), "24000", CFG)
+    assert has_flags("This is a triple-burden county.", triple) and not has_flags("Smoke came here.", triple)
 
 
 def test_sample_counties_draws_a_third_from_each_group():

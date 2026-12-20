@@ -6,6 +6,9 @@ const CHECKS = [
   ["readable", "Reading level"],
   ["format", "Four-part format"],
   ["required", "Required content"],
+  ["units", "PM2.5 has units"],
+  ["plain_zero", "No “0.0”"],
+  ["flags", "Names the county's flags"],
   ["no_banned", "No causal claims or medical advice"],
 ];
 
