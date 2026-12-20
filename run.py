@@ -13,6 +13,7 @@ from src.features import build_table
 from src.ingest import download
 from src.models import daily_exposure, exposure_model
 from src.site import export as site
+from src.site import summary
 from src.transform import build as transform
 from src.validate import checks, hms_drawing
 
@@ -25,6 +26,7 @@ STAGES = {
     "analysis": analysis.main,
     "agent-eval": eval_alerts.main,
     "site": site.main,
+    "summary": summary.main,
 }
 
 if __name__ == "__main__":

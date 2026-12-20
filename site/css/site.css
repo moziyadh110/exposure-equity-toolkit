@@ -110,6 +110,8 @@ strong { font-weight: 600; }
 .search button, .toggle button, .alert-controls button, .button { border: 0; border-radius: 999px; padding: 10px 20px;
   font: 500 0.95rem var(--font-body); cursor: pointer; background: var(--ink); color: var(--page); text-decoration: none;
   display: inline-block; transition: transform 0.2s var(--ease), opacity 0.2s; }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.button.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px currentColor; }
 .search button:hover, .alert-controls button:hover, .button:hover { transform: translateY(-1px); opacity: 0.9; }
 .hint { color: var(--ink-2); min-height: 1.6em; font-size: 0.9rem; }
 .years { width: min(1180px, 100% - 48px); margin: 0 auto; }

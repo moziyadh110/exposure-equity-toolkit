@@ -1,12 +1,149 @@
 # Exposure Equity Toolkit
 
 A reusable county-level public health data toolkit. Instance 1: **Who breathed the 2023 smoke?** It measures how much
-unhealthy wildfire smoke fell on US counties with the highest asthma/COPD burden and social vulnerability in 2023,
-compared with 2018–2022. This is a descriptive exposure-burden study, not a causal one.
+unhealthy wildfire smoke fell on US adults with asthma and COPD, and on socially vulnerable counties, in May–September
+2023 compared with 2018–2022. This is a descriptive exposure-burden study: it describes where the smoke went, not
+its health effects.
 
-Design and module catalog: [PLAN.md](PLAN.md).
+**[Interactive site](https://moziyadh110.github.io/exposure-equity-toolkit/)** ·
+**[One-page summary (PDF)](https://moziyadh110.github.io/exposure-equity-toolkit/summary.pdf)** ·
+design and module catalog in [PLAN.md](PLAN.md)
 
-*Work in progress. Results will be added once the pipeline runs on real data.*
+## Results
+
+An **unhealthy smoke day** is a day when a NOAA satellite smoke plume covers at least 50% of a county's residents
+*and* the county's daily PM2.5 is 35.5 µg/m³ or more. Results cover 3,109 counties in the contiguous US.
+
+| | 2023 | 2018–2022 average |
+|---|---|---|
+| Asthma smoke-days (adults with asthma × unhealthy smoke days) | **65.5M** | 18.6M (2023 is 3.5×) |
+| Adults with asthma in counties with at least one unhealthy smoke day | **16.5M** | |
+| Concentration index by social vulnerability (95% CI) | **−0.20** (−0.31 to −0.09) | +0.06 (−0.24 to 0.19) |
+
+![Change in unhealthy smoke days, 2023 vs 2018–2022](reports/figures/map_change_vs_baseline.png)
+
+- **Where the smoke went.** Compared with 2018–2022, asthma smoke-days rose 25.6× in the Midwest, 18.3× in the
+  Northeast and 17.7× in the South. The West had 0.33× its usual amount, because its own fire years in 2020–2021 make
+  its baseline high.
+- **Who got it.** In 2023 the least vulnerable fifth of counties (by CDC/ATSDR SVI) had 4.2 unhealthy smoke days per
+  adult with asthma, and the most vulnerable fifth had 1.4. The negative concentration index means the 2023 smoke
+  fell more on less vulnerable counties, mostly in the Midwest and Northeast, far from the usual western fire zones.
+  This describes exposure. It says nothing about who was harmed, which also depends on housing, work, health care
+  and other factors this study does not measure.
+- **Counties to watch.** 31 *triple-burden* counties (top 10% of unhealthy smoke days, top quarter of asthma
+  prevalence, SVI of at least 0.75) are home to 432k adults with asthma. 398 *newly exposed* counties (at or below
+  the median in 2018–2022, top quarter in 2023) are home to 4.5M.
+- **Sanity check.** All 24 Maryland counties and all 62 New York counties had at least one unhealthy smoke day in
+  June 2023.
+
+| Smoke days per adult with asthma, by SVI fifth | Concentration curves |
+|---|---|
+| ![SVI quintiles](reports/figures/svi_quintiles.png) | ![Concentration curves](reports/figures/concentration_curves.png) |
+
+![Triple-burden and newly exposed counties](reports/figures/map_triple_burden_newly_exposed.png)
+
+### How much to trust the exposure numbers
+
+- **A plume overhead is not unhealthy air.** 95.4% of unhealthy county-days had a plume overhead, but only 2.3% of
+  plume days were unhealthy at ground level. That is why the study requires both the plume and high PM2.5.
+- **Most PM2.5 values are modeled.** 83–85% of county-days have no EPA monitor. An XGBoost model fills them in.
+  Tested on monitors held out by region, it ties distance-weighted interpolation on error (RMSE 5.7 vs 5.7 µg/m³)
+  but catches a few more unhealthy days (63% vs 60%). A random split looks much better for every method (RMSE 3.7),
+  which is why the honest test holds out whole regions.
+- **Intervals.** 90% conformal intervals have widths by year and predicted-PM2.5 level. They cover 90% of all days
+  and 71% of unhealthy days, the days with the largest errors.
+- **Prevalence release.** Using the 2025 PLACES release instead of 2024 gives a concentration index of −0.21 and a
+  ratio of 3.3, so the findings do not depend on the release (`reports/places_sensitivity.csv`).
+
+| Plume level vs PM2.5 | Held-out-monitor experiment |
+|---|---|
+| ![Plume validation](reports/figures/plume_validation.png) | ![Held-out monitors](reports/figures/daily_heldout_experiment.png) |
+
+### Plain-language alerts
+
+A Claude agent (`src/agent/agent.py`) writes a short county smoke alert for one audience (pregnant people, outdoor
+workers or older adults). It looks up the county's numbers with one tool. An automatic
+evaluation (`run.py agent-eval`) checks 90 alerts (30 counties × 3 audiences) for numbers that match the data, a
+grade 8 reading level or lower, the required sections, and no causal or medical-advice wording. *The evaluation has
+not been run yet; pass rates will be added here.*
+
+## Limitations
+
+- **Description, not cause.** No outcome is regressed on smoke, and no result should be read as a health effect.
+- **County averages** hide differences within counties, especially large western counties.
+- **Prevalence timing.** Asthma and COPD prevalence come from 2022 BRFSS (PLACES 2024 release), one year before the
+  2023 smoke season. Chronic prevalence changes little year to year, and it is used only to count people at risk.
+- **Modeled PM2.5.** Most county-days are estimated, and the model misses about a third of unhealthy days at held-out
+  monitors. The conformal intervals and the `smoke_pm_days_possible` column show this uncertainty.
+- **HMS drawing changed in 2021.** NOAA analysts drew fewer, much larger light-smoke polygons from 2021, so counts of
+  plume days alone are not comparable across years (`reports/hms_drawing_by_year.csv`). The PM2.5 requirement
+  avoids this problem.
+- **Scope.** Contiguous US, May–September only; Alaska, Hawaii and the territories are excluded.
+
+## Reproduce
+
+Windows, Python 3.13 (there is no `make`; `run.py` runs each stage):
+
+```powershell
+py -3.13 -m venv .venv
+.venv/Scripts/python -m pip install -r requirements.txt
+.venv/Scripts/python run.py ingest       # downloads every source into data/raw (stops on any failed URL)
+.venv/Scripts/python run.py transform
+.venv/Scripts/python run.py validate     # writes reports/coverage_report.csv
+.venv/Scripts/python run.py daily        # daily PM2.5 for every county-day + held-out-monitor experiment
+.venv/Scripts/python run.py features     # data/processed/analysis.parquet (columns: docs/data_dictionary.md)
+.venv/Scripts/python run.py analysis     # reports/*.csv and reports/figures/*.png
+.venv/Scripts/python run.py agent-eval   # needs credentials: `ant auth login` or ANTHROPIC_API_KEY
+.venv/Scripts/python run.py site         # site/json/*.json for the static site
+.venv/Scripts/python run.py summary      # site/summary.pdf (prints with Microsoft Edge)
+```
+
+Every threshold, year and path is in [config.yaml](config.yaml). Checks: `.venv/Scripts/ruff check .` and
+`.venv/Scripts/python -m pytest -q` (tests use small synthetic tables, no downloads). To preview the site:
+`py -m http.server -d site`, then open http://localhost:8000.
+
+## Project structure
+
+```
+config.yaml          every threshold, year, path and source URL
+run.py               one command per stage
+src/
+  ingest/            download raw sources (M2)
+  transform/         clean each source onto the county spine (M1, M2)
+  validate/          schema, range and coverage checks; HMS drawing diagnostic (M3)
+  models/            daily PM2.5 gap-fill, conformal intervals, season-mean check (M5)
+  features/          county-year panel and analysis table, data dictionary (M4)
+  core/equity.py     concentration index, curves, cluster bootstrap (M7)
+  analysis/          plume validation, burden, equity, flags, figures, PLACES sensitivity (M5, M6, M10)
+  agent/             alert agent and its evaluation (M11, M12)
+  site/              JSON export for the static site and the one-page PDF (M14)
+site/                the static site (HTML, CSS, JavaScript; data in site/json)
+tests/               pytest, synthetic data only
+reports/figures/     committed figures from the real data
+docs/                data dictionary
+```
+
+## Modules
+
+The toolkit is built from reusable modules; [PLAN.md](PLAN.md) section 3 describes each one's contract and the
+other projects it could serve.
+
+| ID | Module | Files |
+|---|---|---|
+| M1 | Geo spine: counties, FIPS, population-weighted centroids, Connecticut planning regions | `src/transform/counties.py`, `population.py`, `src/common.py` |
+| M2 | Source adapters: HMS smoke, AirData PM2.5, PLACES, SVI | `src/ingest/download.py`, `src/transform/*.py` |
+| M3 | Validation | `src/validate/` |
+| M4 | Feature store and data dictionary | `src/features/build_table.py` |
+| M5 | Exposure gap-fill, conformal intervals, plume validation | `src/models/`, `src/analysis/plume_validation.py` |
+| M6 | Population at risk and burden | `src/analysis/burden.py` |
+| M7 | Equity metrics | `src/core/equity.py` |
+| M10 | Triple-burden and newly exposed flags | `src/analysis/burden.py` |
+| M11 | AI agent | `src/agent/agent.py` |
+| M12 | Evaluation harness | `src/agent/eval_alerts.py` |
+| M14 | Site and report | `src/site/`, `site/` |
+
+M8 (association models), M9 (forecasting) and M13 (human feedback kit) are planned for later projects. M8 is left
+out of this one on purpose, because the study is descriptive.
 
 ## Data sources and licenses
 
@@ -21,14 +158,12 @@ and are not stored in this repo.
 | Social Vulnerability Index 2022 | CDC/ATSDR |
 | 2020 tract centers of population; cartographic boundary files | US Census Bureau |
 
-PLACES 2024 release, based on 2022 BRFSS, used because the 2025 release lacks 2023-based estimates for Kentucky and Pennsylvania; prevalence counts people at risk, and a sensitivity check with the 2025 release is in reports/places_sensitivity.csv.
+PLACES 2024 release, based on 2022 BRFSS, used because the 2025 release lacks 2023-based estimates for Kentucky and
+Pennsylvania; prevalence counts people at risk, and a sensitivity check with the 2025 release is in
+reports/places_sensitivity.csv.
 
 Please cite the original sources when using derived outputs. CDC/ATSDR asks that SVI be cited as described on its
 download page.
-
-## Limitations
-
-- Asthma and COPD prevalence come from 2022 BRFSS (PLACES 2024 release), one year before the 2023 smoke season. Chronic prevalence changes little year to year, and it is used only to count people at risk.
 
 ## License
 

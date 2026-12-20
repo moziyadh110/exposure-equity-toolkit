@@ -86,6 +86,10 @@ evaluation:
 site:
   map_width: 960                        # SVG viewBox width in px
   map_tolerance_m: 2500                 # border simplification; neighbours keep shared edges
+  url: https://moziyadh110.github.io/exposure-equity-toolkit/
+  repo: https://github.com/moziyadh110/exposure-equity-toolkit
+  author: Ziyadh
+  edge: C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe   # prints site/summary.pdf (run.py summary)
 
 # Raw data sources (M2). {year}, {month}, {day} are filled in by src/ingest/download.py.
 sources:
