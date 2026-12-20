@@ -14,7 +14,7 @@ Design: [PLAN.md](PLAN.md). Instance 1 = "Who breathed the 2023 smoke?" (PLAN.md
 ## Environment (Windows, no `make`)
 - `py -3.13 -m venv .venv`, then `.venv/Scripts/python -m pip install -r requirements.txt`
 - Checks: `.venv/Scripts/ruff check .` and `.venv/Scripts/python -m pytest -q`
-- Pipeline: `.venv/Scripts/python run.py <stage>` (`ingest`, `transform`, `validate`, `daily`, `features`, `analysis`, `agent-eval`, `site`); outputs in `data/interim/` and `data/processed/` (analysis table: `analysis.parquet`, columns in docs/data_dictionary.md)
+- Pipeline: `.venv/Scripts/python run.py <stage>` (`ingest`, `transform`, `validate`, `daily`, `features`, `analysis`, `agent-eval`, `site`, `summary`); outputs in `data/interim/` and `data/processed/` (analysis table: `analysis.parquet`, columns in docs/data_dictionary.md)
 - PLACES: 2024 release (`fu4u-a9bh`, 2022 BRFSS) for the main analysis; 2025 release only for `src/analysis/places_sensitivity.py` (no KY/PA asthma/COPD)
 
 ## Data notes
@@ -39,6 +39,6 @@ Each stage: run it, report row counts and key numbers, fix problems, commit, sto
 6. [x] Features + annual model
 7. [x] Analysis: plume validation, burden, equity, triple-burden, newly exposed. Sanity: MD and NY have unhealthy smoke days in June 2023
 8. [ ] Agent: eval pass rates + 3 example alerts (needs ANTHROPIC_API_KEY in the environment)
-9. [ ] Site: static page in `site/` (GitHub Pages), data from `run.py site`; preview with `py -m http.server -d site`
-10. [ ] README results, limitations, reproduce, structure, modules table
+9. [x] Site: static page in `site/` (GitHub Pages), data from `run.py site`; preview with `py -m http.server -d site`
+10. [x] README results, limitations, reproduce, structure, modules table
 11. [ ] Release v0.1.0

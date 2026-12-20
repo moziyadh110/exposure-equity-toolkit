@@ -33,6 +33,10 @@ All notable changes to this project are documented here. Format: [Keep a Changel
   saved so the site can replay them.
 - Static site (`site/`, published by GitHub Pages): county search, animated county map, story charts, triple-burden
   and newly exposed map, model checks, and a replay of recorded agent alerts. `run.py site` exports its JSON data.
+- One-page research summary (`run.py summary` → `site/summary.pdf`), printed with headless Edge from the same
+  numbers as the site, and linked from it.
+- README: results with figures, how much to trust the exposure numbers, limitations, how to reproduce, project
+  structure and a modules table.
 
 ### Changed
 - The static site replaces the planned Streamlit app (M14): it needs no server and no API key to view.
@@ -42,4 +46,5 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 - PLACES uses the 2024 release (2022 BRFSS): the 2025 release has no asthma/COPD estimates for KY and PA.
 
 ### Fixed
+- PLAN.md module table no longer lists files that do not exist (`spatial.py`, `qualitative/`).
 - `config.yaml` is read as UTF-8 on Windows.
