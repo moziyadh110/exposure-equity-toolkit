@@ -50,6 +50,13 @@ def numbers(s: dict, cfg: dict) -> dict:
         "site": cfg["site"]["url"].removeprefix("https://"), "repo": cfg["site"]["repo"].removeprefix("https://"),
         "author": cfg["site"]["author"],
     }
+    eq = s["regional_equity"]
+    within = {k.split("_")[1]: v for k, v in eq.items() if k.startswith("within_") and k.count("_") == 2}
+    hi, lo = max(within, key=within.get), min(within, key=within.get)
+    out |= {"between": f"{eq['between_share_2023'] * 100:.0f}",
+            "mw_ne": f"{eq['smoke_share_midwest_northeast_2023'] * 100:.0f}",
+            "within_hi": f"{within[hi]:+.2f}".replace("-", "−"), "within_hi_region": hi,
+            "within_lo": f"{within[lo]:+.2f}".replace("-", "−"), "within_lo_region": lo}
     return out
 
 
@@ -112,6 +119,9 @@ health effects.</p>
     <li>In {n['year']} the least vulnerable fifth of counties had {n['q1']} unhealthy smoke days per adult with asthma,
       the most vulnerable fifth {n['q5']}. The concentration index moved from {n['ci_base']} to {n['ci']}: the smoke
       fell more on less vulnerable counties far from the usual western fire zones.</li>
+    <li>About {n['between']}% of that index is between Census regions: the Midwest and Northeast had {n['mw_ne']}% of
+      asthma smoke-days and are less vulnerable on average. Within regions it ranged from {n['within_hi']}
+      ({n['within_hi_region']}) to {n['within_lo']} ({n['within_lo_region']}).</li>
     <li>{n['triple']} <i>triple-burden</i> counties (top 10% smoke, top quarter asthma, high vulnerability) are home to
       {n['triple_people']} adults with asthma; {n['newly']} <i>newly exposed</i> counties, {n['newly_people']}.</li>
   </ul>
@@ -128,7 +138,8 @@ health effects.</p>
     <li><b>People at risk:</b> CDC PLACES asthma and COPD prevalence; CDC/ATSDR Social Vulnerability Index.
       Concentration indices use a state-cluster bootstrap.</li>
     <li><b>Plain-language alerts:</b> an AI agent (DeepSeek) writes county alerts from these numbers, checked for
-      accurate figures, reading level and non-causal wording. {escape(agent_line(cfg))}</li>
+      accurate figures, PM2.5 units, plain zeros, the county's flags, reading level and non-causal
+      wording. {escape(agent_line(cfg))}</li>
   </ul>
   <h2>Limitations</h2>
   <p>County averages hide differences within counties. Prevalence is from 2022 surveys. Most PM2.5 values are modeled.
