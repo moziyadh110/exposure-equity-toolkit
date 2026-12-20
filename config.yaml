@@ -48,6 +48,14 @@ exposures:
   sensitivity: [smoke_pm_days_possible, pm_days, smoke_days_any, smoke_days_medium_plus,
                 smoke_days_medium_plus_area, smoke_days_centroid, pm25_season_mean, pm25_season_idw]
 
+# Analysis (M6, M7, M10), PLAN.md section 8.3
+analysis:
+  rank_by: svi_overall                  # equity ranking variable (higher = more vulnerable)
+  bootstrap: {n: 1000, seed: 2023}      # state-cluster bootstrap for CIs
+  triple_burden: {smoke_top_share: 0.10, asthma_top_share: 0.25, svi_min: 0.75}
+  newly_exposed: {baseline_max_quantile: 0.50, now_min_quantile: 0.75}
+  sanity_states: [MD, NY]               # must show unhealthy smoke days in June 2023
+
 # Raw data sources (M2). {year}, {month}, {day} are filled in by src/ingest/download.py.
 sources:
   hms_smoke: https://satepsanone.nesdis.noaa.gov/pub/FIRE/web/HMS/Smoke_Polygons/Shapefile/{year}/{month:02d}/hms_smoke{year}{month:02d}{day:02d}.zip

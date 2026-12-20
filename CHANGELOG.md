@@ -23,6 +23,9 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 - Features stage (`run.py features`): season-mean PM2.5 check model (IDW of site season means), county-year panel
   with every exposure definition (18,654 rows), one-row-per-county analysis table (3,109 x 40) and a generated
   data dictionary (`docs/data_dictionary.md`).
+- Analysis stage (`run.py analysis`): plume validation against monitors, burden by region, SVI quintiles and
+  concentration indices with state-cluster bootstrap CIs, triple-burden and newly exposed flags, a June 2023
+  MD/NY sanity check, the PLACES 2025 headline rerun, and 7 figures in `reports/figures/`.
 
 ### Changed
 - Conformal intervals use a separate width per year and predicted-PM2.5 bin instead of one width per year, which

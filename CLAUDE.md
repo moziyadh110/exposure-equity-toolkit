@@ -25,6 +25,9 @@ Design: [PLAN.md](PLAN.md). Instance 1 = "Who breathed the 2023 smoke?" (PLAN.md
 - Daily PM2.5: XGBoost ties IDW on RMSE under spatial CV but catches more unhealthy days; say so, don't oversell.
   Conformal widths vary by year x predicted-PM2.5 bin (one width per year missed most unhealthy days).
 
+- Equity result: 2023 unhealthy smoke fell more on less vulnerable counties (concentration index about -0.20,
+  Midwest/Northeast). Report it as found; it is a description of where smoke went, not of who is harmed.
+
 ## Stage checklist
 Each stage: run it, report row counts and key numbers, fix problems, commit, stop for review.
 
@@ -34,7 +37,7 @@ Each stage: run it, report row counts and key numbers, fix problems, commit, sto
 4. [x] Validate: checks + coverage report; decide Connecticut (planning regions vs old counties)
 5. [x] Daily exposure: held-out-monitor experiment, conformal widths, share of county-days gap-filled per year
 6. [x] Features + annual model
-7. [ ] Analysis: plume validation, burden, equity, triple-burden, newly exposed. Sanity: MD and NY have unhealthy smoke days in June 2023
+7. [x] Analysis: plume validation, burden, equity, triple-burden, newly exposed. Sanity: MD and NY have unhealthy smoke days in June 2023
 8. [ ] Agent: eval pass rates + 3 example alerts (needs ANTHROPIC_API_KEY in the environment)
 9. [ ] App
 10. [ ] README results, limitations, reproduce, structure, modules table
