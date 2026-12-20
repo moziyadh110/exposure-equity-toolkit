@@ -7,6 +7,7 @@ import { setupAlerts } from "./alerts.js";
 const $ = (sel) => document.querySelector(sel);
 const css = (name) => `var(${name})`;
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
+document.documentElement.classList.add("js"); // turns on the scroll reveal (see site.css)
 const signed = (v) => (Math.abs(v) < 0.005 ? "0.00" : `${v > 0 ? "+" : "−"}${Math.abs(v).toFixed(2)}`);
 
 const fmt = {
