@@ -124,7 +124,8 @@ def alerts(cfg: dict) -> list | None:
         return None
     df = pd.read_csv(src, dtype={"GEOID": str}).dropna(subset=["alert"])
     keep = ["GEOID", "county", "audience", "alert", "grade", "faithful", "readable", "format", "required",
-            "no_banned", "passed", "tool_calls"]
+            "units", "plain_zero", "flags", "no_banned", "passed", "tool_calls"]
+    keep = [k for k in keep if k in df]  # alerts recorded before a check existed simply lack it
     records = df[keep].round({"grade": 1}).to_dict("records")
     for r in records:
         r["tool_calls"] = json.loads(r["tool_calls"])
