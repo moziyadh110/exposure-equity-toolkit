@@ -32,7 +32,8 @@ An **unhealthy smoke day** is a day when a NOAA satellite smoke plume covers at 
   Northeast had 75% of 2023's asthma smoke-days and are less vulnerable on average than the South and West. *Within*
   regions the picture is mixed: in the Midwest the smoke was spread almost evenly by vulnerability (index 0.00, 95% CI
   −0.06 to 0.04) and in the Northeast it leaned slightly toward more vulnerable counties (0.03, −0.02 to 0.15), while
-  in the South it fell more on less vulnerable counties (−0.33, −0.44 to −0.17). Table: `reports/equity_by_region.csv`.
+  in the South it fell more on less vulnerable counties (−0.33, −0.44 to −0.17). In the West it also leaned toward less
+  vulnerable counties (−0.21, −0.35 to 0.12), but the interval includes zero. Table: `reports/equity_by_region.csv`.
   This describes exposure. It says nothing about who was harmed, which also depends on housing, work, health care
   and other factors this study does not measure.
 - **Counties to watch.** 31 *triple-burden* counties (top 10% of unhealthy smoke days, top quarter of asthma
