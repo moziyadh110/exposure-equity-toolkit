@@ -75,7 +75,7 @@ Status: **Built** = in the starter kit and tested on synthetic data. **Planned**
 | **M11** | AI agent layer | Tool-calling agent: `get_profile(place)` over the feature store; optional read-only SQL tool; audience-specific output templates | feature store + field list + audiences → text | Alerts, briefs, Q&A over any atlas | Built: `src/agent/agent.py` (smoke fields) |
 | **M12** | Evaluation harness | Numeric faithfulness, readability, format, banned phrases (e.g. causal claims); exact-match Q&A tests | agent outputs + tool outputs → pass rates CSV | Any LLM output | Built: `src/agent/eval_alerts.py` |
 | **M13** | Human feedback kit | Protocol, codebook, human + LLM coding, Cohen's kappa, prompt revision log | responses → codes, agreement, changes | Any tool or message testing | Built: `qualitative/protocol.md` |
-| **M14** | App & report | Streamlit page (place picker, metrics, map, agent), figure set, one-page summary | feature store + agent → app, figures | Every project | Built: `src/app/streamlit_app.py` |
+| **M14** | Site & report | Static site on GitHub Pages (county search, animated map and charts, recorded agent alerts), figure set, one-page summary | feature store + agent → `site/json/*.json`, figures | Every project | Built: `src/site/export.py`, `site/` |
 
 ---
 
@@ -149,7 +149,7 @@ toolkit/
 │   ├── adapters/             # M2, one file per dataset: hms_smoke.py, airdata_pm25.py, places.py, svi.py, nclimgrid.py ...
 │   ├── analysis/             # M5–M10 modules that read a project spec
 │   ├── agent/                # M11 agent + templates
-│   └── app/                  # M14
+│   └── site/                 # M14 export for the static site (site/)
 ├── qualitative/              # M13
 ├── tests/
 └── Makefile                  # make all PROJECT=smoke_2023
@@ -310,7 +310,7 @@ Downloads: 6 years × ~365 small HMS files plus 6 AirData files. Start `make ing
 **If time runs short:**
 - use fewer baseline years
 - set `daily_months` to June–August
-- skip the Streamlit app and record the agent running in a terminal
+- skip the site's alert replay and record the agent running in a terminal
 - as a last resort, set `burden.exposure: smoke_days_medium_plus` and skip the daily model (you lose improvement #1)
 
 **Day 2+ (each new recipe):**

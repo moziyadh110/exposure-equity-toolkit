@@ -88,8 +88,12 @@ def system_prompt(cfg: dict) -> str:
                          year=cfg["spine"]["year"], b0=b0, b1=b1)
 
 
-def write_alert(client: anthropic.Anthropic, cfg: dict, table: pd.DataFrame, geoid: str, audience: str) -> str:
-    """Run the tool-calling loop for one county and audience; return the alert text."""
+def write_alert(client: anthropic.Anthropic, cfg: dict, table: pd.DataFrame, geoid: str, audience: str,
+                calls: list | None = None) -> str:
+    """Run the tool-calling loop for one county and audience; return the alert text.
+
+    If `calls` is given, each tool call is appended to it as {"input": fips, "output": result JSON}.
+    """
 
     @beta_tool
     def get_profile(fips: str) -> str:
@@ -98,9 +102,11 @@ def write_alert(client: anthropic.Anthropic, cfg: dict, table: pd.DataFrame, geo
         Args:
             fips: 5-digit county FIPS code, e.g. "24510".
         """
-        if fips not in table.index:
-            return json.dumps({"error": f"unknown county FIPS code {fips}"})
-        return json.dumps(profile(table, fips, cfg))
+        result = json.dumps(profile(table, fips, cfg) if fips in table.index
+                            else {"error": f"unknown county FIPS code {fips}"})
+        if calls is not None:
+            calls.append({"input": fips, "output": result})
+        return result
 
     a = cfg["agent"]
     runner = client.beta.messages.tool_runner(
