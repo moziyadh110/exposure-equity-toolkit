@@ -102,7 +102,7 @@ Automatic checks catch wrong numbers and banned wording, not every awkward phras
   United States, April–August 2023](https://doi.org/10.15585/mmwr.mm7234a5). *MMWR* 2023;72(34):926–932.
   Measured health effects of the same smoke season with ED data; this repo only describes who was exposed.
 - Meek HC, et al. [Asthma-associated emergency department visits during a wildfire smoke event, New York, June
-  2023](https://doi.org/10.15585/mmwr.mm7234a6). *MMWR* 2023;72(34). The June 2023 episode behind this repo's
+  2023](https://doi.org/10.15585/mmwr.mm7234a6). *MMWR* 2023;72(34):933–935. The June 2023 episode behind this repo's
   New York and Maryland sanity check.
 - Vargo J, et al. [Social vulnerability in US communities affected by wildfire smoke, 2011 to
   2021](https://doi.org/10.2105/AJPH.2023.307286). *Am J Public Health* 2023;113(7):759–767. Also pairs HMS smoke
