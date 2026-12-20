@@ -4,6 +4,10 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+### Fixed
+- Site layout: tighter, consistent spacing, smaller headings and a simpler hero; the alert replay no longer runs
+  off phone screens.
+
 ## [0.1.1] - 2026-12-20
 
 ### Added
