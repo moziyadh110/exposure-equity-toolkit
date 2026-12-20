@@ -4,6 +4,8 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-20
+
 ### Added
 - PM2.5 cross-check (`src/analysis/pm25_crosscheck.py`, run in the analysis stage): daily county PM2.5 compared with
   EPA's Downscaler from CDC Tracking for 2018–2022 season days (`reports/pm25_crosscheck.csv`). On county-days without
@@ -63,5 +65,6 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 - PLAN.md module table no longer lists files that do not exist (`spatial.py`, `qualitative/`).
 - `config.yaml` is read as UTF-8 on Windows.
 
-[Unreleased]: https://github.com/moziyadh110/exposure-equity-toolkit/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/moziyadh110/exposure-equity-toolkit/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/moziyadh110/exposure-equity-toolkit/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/moziyadh110/exposure-equity-toolkit/releases/tag/v0.1.0
