@@ -29,9 +29,13 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 - Agent (`src/agent/agent.py`): Claude Opus 5.5 writes a county smoke alert for one audience from a
   `get_profile` tool over the analysis table, with server-side refusal fallbacks enabled.
 - Alert evaluation (`run.py agent-eval`): 30 counties x 3 audiences, checked for numeric faithfulness, grade 8
-  readability, format, required content, and banned causal or medical-advice wording.
+  readability, format, required content, and banned causal or medical-advice wording. Each run's tool calls are
+  saved so the site can replay them.
+- Static site (`site/`, published by GitHub Pages): county search, animated county map, story charts, triple-burden
+  and newly exposed map, model checks, and a replay of recorded agent alerts. `run.py site` exports its JSON data.
 
 ### Changed
+- The static site replaces the planned Streamlit app (M14): it needs no server and no API key to view.
 - County names use the Census full name ("Baltimore city", "Baltimore County") so alerts are unambiguous.
 - Conformal intervals use a separate width per year and predicted-PM2.5 bin instead of one width per year, which
   covered only 4-21% of unhealthy days.
