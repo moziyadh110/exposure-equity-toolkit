@@ -1,8 +1,9 @@
 import numpy as np
 import pandas as pd
+import pytest
 from shapely.geometry import MultiPolygon, Polygon
 
-from src.site.export import curves, svg_path
+from src.site.export import curves, fill_html, svg_path
 
 IDENTITY = lambda xy: xy  # noqa: E731
 
@@ -48,3 +49,12 @@ def test_summary_numbers_are_formatted_from_story():
     n = numbers(story, cfg)
     assert (n["asthma_days"], n["ratio"], n["ci"], n["ci_base"]) == ("65.5M", "3.5", "−0.20", "+0.06")
     assert (n["gapfill"], n["triple"], n["newly_people"], n["base"]) == ("83–85", 31, "4.5M", "2018–2022")
+
+
+def test_fill_html_writes_formatted_values_and_fails_on_unknown_keys():
+    html = ('<b data-count="days" data-format="millions">0</b> <strong data-stat="share"\n data-format="pct1">'
+            '2%</strong> <strong data-stat="range">x</strong> <span data-stat="c" data-format="signed">?</span>')
+    out = fill_html(html, {"days": "65462471.8", "share": 0.0232, "range": "83–85%", "c": -0.003})
+    assert '>65.5M</b>' in out and '>2.3%</strong>' in out and '>83–85%</strong>' in out and '>0.00</span>' in out
+    with pytest.raises(KeyError):
+        fill_html('<b data-stat="missing" data-format="int">0</b>', {})

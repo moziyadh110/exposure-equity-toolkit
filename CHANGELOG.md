@@ -10,6 +10,8 @@ All notable changes to this project are documented here. Format: [Keep a Changel
   the 2023 index (−0.14 of −0.20) is between regions; within regions it ranges from 0.00 (Midwest) to −0.33 (South).
 
 ### Fixed
+- Site reads correctly without JavaScript: `run.py site` writes the real numbers into `index.html`, and the scroll
+  reveal only hides blocks once the script has loaded.
 - County search suggests at most 8 counties as you type, instead of opening a list of all 3,109 counties.
 
 ### Changed
