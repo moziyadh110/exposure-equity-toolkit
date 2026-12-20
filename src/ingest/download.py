@@ -86,6 +86,26 @@ def ingest_places(cfg: dict, key: str) -> Path:
     return dest
 
 
+def ingest_cdc_pm25(cfg: dict) -> list[Path]:
+    """CDC/EPA Downscaler daily county PM2.5 for the season months of each study year the dataset covers."""
+    src = cfg["sources"]["cdc_pm25"]
+    months = " OR ".join(f"date like '%{calendar.month_abbr[m].upper()}%'" for m in cfg["season_months"])
+    limit = 1_000_000  # one request per year (about 470k season rows)
+    files = []
+    for year in [y for y in study_years(cfg) if y <= src["covers_through"]]:
+        dest = path(cfg, "raw", "cdc_pm25", f"cdc_pm25_{year}.csv")
+        params = {"$select": "date,statefips,countyfips,pm25_pop_pred", "$where": f"year='{year}' AND ({months})",
+                  "$limit": limit, "$order": ":id"}
+        if not fetch(src["url"], dest, params=params):
+            raise RuntimeError(f"404 for CDC PM2.5: {src['url']}")
+        rows = len(pd.read_csv(dest))
+        if rows == 0 or rows >= limit:
+            raise RuntimeError(f"{dest.name}: {rows} rows, expected one season of counties")
+        log.info("CDC Downscaler PM2.5 %d: %d county-days", year, rows)
+        files.append(dest)
+    return files
+
+
 def main(cfg: dict) -> None:
     s = cfg["sources"]
     single = {
@@ -103,6 +123,7 @@ def main(cfg: dict) -> None:
 
     ingest_places(cfg, "places")
     ingest_places(cfg, "places_2025")
+    ingest_cdc_pm25(cfg)
 
     missing = ingest_hms(cfg)
     missing.to_csv(path(cfg, "raw", "hms_smoke", "missing_days.csv"), index=False)
