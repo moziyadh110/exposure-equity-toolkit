@@ -7,6 +7,8 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 ### Fixed
 - Site layout: tighter, consistent spacing, smaller headings and a simpler hero; the alert replay no longer runs
   off phone screens.
+- Site theme: the page follows a change in the system's light/dark setting even after the theme button was used,
+  and zero-day counties are darker in light mode so the maps' outline and state borders show.
 
 ## [0.1.1] - 2026-12-20
 

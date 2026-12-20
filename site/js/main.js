@@ -230,6 +230,11 @@ function themeToggle() {
     document.documentElement.dataset.theme = dark ? "light" : "dark";
     localStorage.setItem("theme", document.documentElement.dataset.theme);
   });
+  // A change in the system setting wins over an earlier click, so the page always follows the device.
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+    delete document.documentElement.dataset.theme;
+    localStorage.removeItem("theme");
+  });
 }
 
 async function main() {
