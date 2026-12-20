@@ -5,6 +5,7 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 ## [Unreleased]
 
 ### Added
+- README: Related work section with six studies, and how to reproduce on macOS or Linux.
 - Regional equity (`reports/equity_by_region.csv`): the concentration index within each Census region, and the national
   index split exactly into between-region and within-region parts, with state-cluster bootstrap CIs. About 70% of
   the 2023 index (−0.14 of −0.20) is between regions; within regions it ranges from 0.00 (Midwest) to −0.33 (South).

@@ -96,6 +96,27 @@ Automatic checks catch wrong numbers and banned wording, not every awkward phras
   avoids this problem.
 - **Scope.** Contiguous US, May–September only; Alaska, Hawaii and the territories are excluded.
 
+## Related work
+
+- McArdle CE, et al. [Asthma-associated emergency department visits during the Canadian wildfire smoke episodes,
+  United States, April–August 2023](https://doi.org/10.15585/mmwr.mm7234a5). *MMWR* 2023;72(34):926–932.
+  Measured health effects of the same smoke season with ED data; this repo only describes who was exposed.
+- Meek HC, et al. [Asthma-associated emergency department visits during a wildfire smoke event, New York, June
+  2023](https://doi.org/10.15585/mmwr.mm7234a6). *MMWR* 2023;72(34). The June 2023 episode behind this repo's
+  New York and Maryland sanity check.
+- Vargo J, et al. [Social vulnerability in US communities affected by wildfire smoke, 2011 to
+  2021](https://doi.org/10.2105/AJPH.2023.307286). *Am J Public Health* 2023;113(7):759–767. Also pairs HMS smoke
+  with social vulnerability; this repo adds a PM2.5 requirement, the 2023 season and a concentration index.
+- Childs ML, et al. [Daily local-level estimates of ambient wildfire smoke PM2.5 for the contiguous
+  US](https://doi.org/10.1021/acs.est.2c02934). *Environ Sci Technol* 2022;56(19):13607–13621. A modeled
+  smoke-PM2.5 dataset; this repo uses a simpler monitor-based model and checks it against held-out monitors.
+- Stowell JD, et al. [Asthma exacerbation due to climate change-induced wildfire smoke in the Western
+  US](https://doi.org/10.1088/1748-9326/ac4138). *Environ Res Lett* 2022;17(1):014023. Projects smoke-related asthma
+  visits; this repo looks back at one observed season and estimates no health effects.
+- Rappold AG, et al. [Community vulnerability to health impacts of wildland fire smoke
+  exposure](https://doi.org/10.1021/acs.est.6b06200). *Environ Sci Technol* 2017;51(12):6674–6682. Combines smoke
+  exposure with county vulnerability; the triple-burden flag here follows the same idea with asthma prevalence and SVI.
+
 ## Reproduce
 
 Windows, Python 3.13 (there is no `make`; `run.py` runs each stage):
@@ -113,6 +134,9 @@ py -3.13 -m venv .venv
 .venv/Scripts/python run.py site         # site/json/*.json for the static site
 .venv/Scripts/python run.py summary      # site/summary.pdf (prints with Microsoft Edge)
 ```
+
+On macOS or Linux, use `python3 -m venv .venv`, `.venv/bin/python -m pip install -r requirements.txt` and
+`.venv/bin/python run.py <stage>`. For the `summary` stage, set `site.edge` in config.yaml to a local Edge or Chrome.
 
 Every threshold, year and path is in [config.yaml](config.yaml). Checks: `.venv/Scripts/ruff check .` and
 `.venv/Scripts/python -m pytest -q` (tests use small synthetic tables, no downloads). To preview the site:
