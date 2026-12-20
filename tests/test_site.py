@@ -44,11 +44,15 @@ def test_summary_numbers_are_formatted_from_story():
         "quintiles": [{"quintile": "Q1 (least vulnerable)", "2023": 4.159},
                       {"quintile": "Q5 (most vulnerable)", "2023": 1.38}],
         "gapfill": [{"share_estimated": 0.853}, {"share_estimated": 0.826}],
+        "regional_equity": {"between_share_2023": 0.696, "smoke_share_midwest_northeast_2023": 0.75,
+                            "within_Northeast_2023": 0.032, "within_Northeast_hi_2023": 0.152,
+                            "within_South_2023": -0.327, "within_South_lo_2023": -0.44},
     }
     cfg = {"site": {"url": "u", "repo": "r", "author": "a"}}
     n = numbers(story, cfg)
     assert (n["asthma_days"], n["ratio"], n["ci"], n["ci_base"]) == ("65.5M", "3.5", "−0.20", "+0.06")
     assert (n["gapfill"], n["triple"], n["newly_people"], n["base"]) == ("83–85", 31, "4.5M", "2018–2022")
+    assert (n["between"], n["mw_ne"], n["within_hi"], n["within_lo_region"]) == ("70", "75", "+0.03", "South")
 
 
 def test_fill_html_writes_formatted_values_and_fails_on_unknown_keys():

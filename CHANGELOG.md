@@ -16,6 +16,8 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 - County search suggests at most 8 counties as you type, instead of opening a list of all 3,109 counties.
 
 ### Changed
+- One-page PDF adds the between/within-region split of the equity index and lists every alert check
+  (PM2.5 units, plain zeros, the county's flags).
 - Alert evaluation adds three checks: a unit on every PM2.5 value, no "0.0", and a mention of the county's
   triple-burden or newly-exposed flag. The prompt asks for all three; rerun on DeepSeek V4 Pro: 90 of 90 alerts
   passed every check (median grade 5.6), up from 8 of 90 for the old alerts under the new checks.
