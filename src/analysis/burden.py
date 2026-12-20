@@ -3,11 +3,13 @@
 - Burden: people at risk x unhealthy smoke days (e.g. "asthma smoke-days"), by region and US, 2023 vs baseline.
 - Equity: unhealthy smoke days per adult with asthma by SVI quintile, and concentration indices ranked by SVI,
   with state-cluster bootstrap 95% CIs; sensitivity across exposure definitions and populations.
+- Regional equity: the concentration index within each Census region, and the national index split into
+  between-region and within-region parts.
 - Triple-burden counties: top 10% unhealthy smoke days, top 25% asthma (age-adjusted), SVI >= 0.75.
 - Newly exposed counties: bottom half of baseline unhealthy smoke days and top quarter in 2023.
 
 Outputs: data/processed/analysis_flags.parquet; reports/burden_by_region.csv, equity_svi_quintiles.csv,
-equity_concentration.csv, triple_burden.csv, newly_exposed.csv, flags_by_region.csv, headline.csv.
+equity_concentration.csv, equity_by_region.csv, triple_burden.csv, newly_exposed.csv, flags_by_region.csv, headline.csv.
 """
 
 import logging
@@ -79,6 +81,38 @@ def concentration_table(df: pd.DataFrame, exposures: list[str], populations: lis
     return pd.DataFrame(rows)
 
 
+def with_ci(point: dict, draws: list) -> dict:
+    """Point values with 2.5/97.5 percentiles of the bootstrap draws, for every key."""
+    out = {}
+    for k, v in point.items():
+        d = np.array([x.get(k, np.nan) for x in draws], float)
+        out[k] = (v, np.nanpercentile(d, 2.5), np.nanpercentile(d, 97.5))
+    return out
+
+
+def regional_equity(df: pd.DataFrame, exposure: str, pop: str, rank_by: str, boot: dict) -> pd.DataFrame:
+    """Concentration index inside each region (regional SVI ranks), and the national between/within split.
+
+    CIs resample whole states: within a region only that region's states, for the split all states.
+    """
+    rows = []
+    for col, period in [(exposure, "2023"), (f"{exposure}_base", "baseline")]:
+        for region, g in df.groupby("region"):
+            stat = lambda d: {"index": equity.concentration_index(d[col], d[rank_by], d[pop])}  # noqa: E731
+            est = with_ci(stat(g), equity.cluster_bootstrap(g, "state", stat, boot["n"], boot["seed"]))
+            rows.append({"period": period, "scope": region, "measure": "within-region index", **_cols(est["index"])})
+        stat = lambda d: equity.decompose_by_group(d[col], d[rank_by], d[pop], d["region"])  # noqa: E731
+        est = with_ci(stat(df), equity.cluster_bootstrap(df, "state", stat, boot["n"], boot["seed"]))
+        for k, v in est.items():
+            rows.append({"period": period, "scope": "US", "measure": k.replace("_", " "), **_cols(v)})
+    out = pd.DataFrame(rows)
+    return out.pivot_table(index=["scope", "measure"], columns="period", values=["value", "lo", "hi"], sort=False)
+
+
+def _cols(v: tuple) -> dict:
+    return {"value": v[0], "lo": v[1], "hi": v[2]}
+
+
 def flags(df: pd.DataFrame, exposure: str, cfg: dict) -> pd.DataFrame:
     """Triple-burden and newly-exposed flags (thresholds from config)."""
     t, n = cfg["analysis"]["triple_burden"], cfg["analysis"]["newly_exposed"]
@@ -131,6 +165,11 @@ def main(cfg: dict) -> pd.DataFrame:
     quint.to_csv(rep("equity_svi_quintiles"), index=False)
     conc = concentration_table(df, [exposure, *cfg["exposures"]["sensitivity"]], pops, rank_by, boot)
     conc.to_csv(rep("equity_concentration"), index=False)
+    regional = regional_equity(df, exposure, "asthma_adults", rank_by, boot)
+    regional.columns = [f"{stat}_{period}" for stat, period in regional.columns]
+    regional = regional.reset_index()[["scope", "measure", "value_2023", "lo_2023", "hi_2023",
+                                       "value_baseline", "lo_baseline", "hi_baseline"]]
+    regional.to_csv(rep("equity_by_region"), index=False)
 
     df = flags(df, exposure, cfg)
     df.to_parquet(path(cfg, "processed", "analysis_flags.parquet"))
@@ -161,6 +200,7 @@ def main(cfg: dict) -> pd.DataFrame:
     log.info("Burden by region:\n%s", burden.round(2).to_string(index=False))
     log.info("SVI quintiles:\n%s", quint.round(2).to_string(index=False))
     log.info("Concentration indices:\n%s", conc.round(3).to_string(index=False))
+    log.info("Equity by region (%d rows):\n%s", len(regional), regional.round(3).to_string(index=False))
     log.info("Flags by region:\n%s", by_region.round(0).to_string(index=False))
     return out
 
