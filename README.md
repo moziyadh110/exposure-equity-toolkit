@@ -67,7 +67,7 @@ An **unhealthy smoke day** is a day when a NOAA satellite smoke plume covers at 
 
 ### Plain-language alerts
 
-A Claude agent (`src/agent/agent.py`) writes a short county smoke alert for one audience (pregnant people, outdoor
+An AI agent (`src/agent/agent.py`, DeepSeek V4 Pro through its OpenAI-format API) writes a short county smoke alert for one audience (pregnant people, outdoor
 workers or older adults). It looks up the county's numbers with one tool. An automatic
 evaluation (`run.py agent-eval`) checks 90 alerts (30 counties × 3 audiences) for numbers that match the data, a
 grade 8 reading level or lower, the required sections, and no causal or medical-advice wording. *The evaluation has
@@ -100,7 +100,7 @@ py -3.13 -m venv .venv
 .venv/Scripts/python run.py daily        # daily PM2.5 for every county-day + held-out-monitor experiment
 .venv/Scripts/python run.py features     # data/processed/analysis.parquet (columns: docs/data_dictionary.md)
 .venv/Scripts/python run.py analysis     # reports/*.csv and reports/figures/*.png
-.venv/Scripts/python run.py agent-eval   # needs credentials: `ant auth login` or ANTHROPIC_API_KEY
+.venv/Scripts/python run.py agent-eval   # needs a DEEPSEEK_API_KEY environment variable
 .venv/Scripts/python run.py site         # site/json/*.json for the static site
 .venv/Scripts/python run.py summary      # site/summary.pdf (prints with Microsoft Edge)
 ```

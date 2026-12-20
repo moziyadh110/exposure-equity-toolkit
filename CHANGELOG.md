@@ -9,6 +9,11 @@ All notable changes to this project are documented here. Format: [Keep a Changel
   EPA's Downscaler from CDC Tracking for 2018–2022 season days (`reports/pm25_crosscheck.csv`). On county-days without
   a monitor, r = 0.88 and RMSE 3.0 µg/m³; 83% of the Downscaler's unhealthy days are also unhealthy in ours.
 
+### Changed
+- The alert agent runs on DeepSeek V4 Pro through its OpenAI-format API instead of Claude Opus 5.5
+  (key from `DEEPSEEK_API_KEY`). The tool, prompt and evaluation are unchanged; the `openai` package replaces
+  `anthropic`.
+
 ## [0.1.0] - 2026-12-20
 
 ### Added

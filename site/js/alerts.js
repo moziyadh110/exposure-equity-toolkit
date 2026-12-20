@@ -66,14 +66,14 @@ export function setupAlerts(alerts) {
     for (const call of a.tool_calls ?? []) {
       await wait(700);
       if (me.cancelled) return;
-      step(steps, "Claude calls a tool", `get_profile(fips="${call.input}")`);
+      step(steps, "The agent calls a tool", `get_profile(fips="${call.input}")`);
       await wait(700);
       if (me.cancelled) return;
       step(steps, "Tool result", JSON.stringify(JSON.parse(call.output), null, 2));
     }
     await wait(800);
     if (me.cancelled) return;
-    await typeOut(step(steps, "Claude writes the alert", "", "alert-text"), a.alert, me);
+    await typeOut(step(steps, "The agent writes the alert", "", "alert-text"), a.alert, me);
     for (const [key, name] of CHECKS) {
       await wait(250);
       if (me.cancelled) return;
