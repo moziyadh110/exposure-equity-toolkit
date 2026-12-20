@@ -41,4 +41,4 @@ Each stage: run it, report row counts and key numbers, fix problems, commit, sto
 8. [ ] Agent: eval pass rates + 3 example alerts (needs ANTHROPIC_API_KEY in the environment)
 9. [x] Site: static page in `site/` (GitHub Pages), data from `run.py site`; preview with `py -m http.server -d site`
 10. [x] README results, limitations, reproduce, structure, modules table
-11. [ ] Release v0.1.0
+11. [x] Release v0.1.0 (agent pass rates to follow in a patch release)

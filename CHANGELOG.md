@@ -4,6 +4,8 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-20
+
 ### Added
 - Repo setup: .gitignore, MIT license, README with data sources note, ruff/pytest config, CI workflow.
 - Environment: pinned core requirements, `config.yaml` project spec, `src/common.py` (config, paths, FIPS helper) with tests.
@@ -48,3 +50,6 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 ### Fixed
 - PLAN.md module table no longer lists files that do not exist (`spatial.py`, `qualitative/`).
 - `config.yaml` is read as UTF-8 on Windows.
+
+[Unreleased]: https://github.com/moziyadh110/exposure-equity-toolkit/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/moziyadh110/exposure-equity-toolkit/releases/tag/v0.1.0
