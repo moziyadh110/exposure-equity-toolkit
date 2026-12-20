@@ -7,6 +7,7 @@ paths:
   processed: data/processed
   reports: reports
   figures: reports/figures
+  site_data: site/json             # small JSON files for the static site (committed)
 
 spine:
   geography: county
@@ -80,6 +81,11 @@ evaluation:
     - '\binhalers?\b'
     - '\bdoses?\b'
     - '\bprescri'
+
+# M14 static site (site/): map geometry settings for src/site/export.py
+site:
+  map_width: 960                        # SVG viewBox width in px
+  map_tolerance_m: 2500                 # border simplification; neighbours keep shared edges
 
 # Raw data sources (M2). {year}, {month}, {day} are filled in by src/ingest/download.py.
 sources:
