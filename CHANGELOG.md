@@ -4,6 +4,11 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+### Added
+- Regional equity (`reports/equity_by_region.csv`): the concentration index within each Census region, and the national
+  index split exactly into between-region and within-region parts, with state-cluster bootstrap CIs. About 70% of
+  the 2023 index (−0.14 of −0.20) is between regions; within regions it ranges from 0.00 (Midwest) to −0.33 (South).
+
 ### Fixed
 - County search suggests at most 8 counties as you type, instead of opening a list of all 3,109 counties.
 
