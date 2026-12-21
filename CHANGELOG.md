@@ -4,6 +4,10 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+### Changed
+- README and site section 03 say that each region's own concentration index is a separate measure from the
+  within-region part of the national split, and the two don't add up.
+
 ## [0.1.2] - 2026-12-20
 
 ### Added
